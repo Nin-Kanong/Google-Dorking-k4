@@ -1,0 +1,1907 @@
+{
+  "======================================================================": [],
+
+  "CORE GOOGLE SEARCH OPERATORS": [
+    {
+      "dork": "site: | example.com | *.edu | *.gov.* | github.com | wordpress.org",
+      "description": "Domain/subdomain restriction with wildcards",
+      "type": "basic"
+    },
+    {
+      "dork": "intitle: | \"login\" | \"admin panel\" | \"index of\" | \"phpMyAdmin\" | \"camera\"",
+      "description": "Page title matching (case-insensitive)",
+      "type": "basic"
+    },
+    {
+      "dork": "allintitle: | \"index of\" \"parent directory\" | \"login\" \"admin\" | \"camera\" \"live\"",
+      "description": "All terms must appear in page title",
+      "type": "basic"
+    },
+    {
+      "dork": "inurl: | phpmyadmin | wp-admin | admin/login | /api/ | xmlrpc.php | .git/",
+      "description": "URL path pattern matching",
+      "type": "url"
+    },
+    {
+      "dork": "allinurl: | wp-content uploads | admin login php | api v1 users",
+      "description": "All terms must appear in URL path",
+      "type": "url"
+    },
+    {
+      "dork": "intext: | \"password\" | \"api_key\" | \"error\" | \"warning\" | \"database\"",
+      "description": "Page body content matching",
+      "type": "content"
+    },
+    {
+      "dork": "allintext: | \"database\" \"connection\" \"failed\" | \"error\" \"warning\" \"fatal\"",
+      "description": "All terms must appear in page body",
+      "type": "content"
+    },
+    {
+      "dork": "filetype: | pdf | doc | xls | sql | json | xml | env | log | bak | pem | key | crt",
+      "description": "File extension filtering (30+ supported types)",
+      "type": "file"
+    },
+    {
+      "dork": "ext: | env | sql | log | bak | conf | yaml | yml | ini | properties",
+      "description": "Alias for filetype: (identical functionality)",
+      "type": "file"
+    },
+    {
+      "dork": "- | password | plugins | example | test | demo",
+      "description": "Term exclusion (prevents false positives)",
+      "type": "modifier"
+    },
+    {
+      "dork": "OR | \"database error\" OR \"sql error\" | login OR signin OR authenticate",
+      "description": "Logical OR (must be uppercase)",
+      "type": "modifier"
+    },
+    {
+      "dork": "\"\" | \"internal server error\" | \"username,password\" | \"BEGIN PRIVATE KEY\"",
+      "description": "Exact phrase matching (preserves word order)",
+      "type": "modifier"
+    },
+    {
+      "dork": "* | \"user * logged in\" | \"error * found\" | \"password * reset\"",
+      "description": "Wildcard for 1+ missing words in phrase",
+      "type": "modifier"
+    },
+    {
+      "dork": ".. | 2020..2023 | 100..200 | price 50..100",
+      "description": "Numeric/date range search (two periods)",
+      "type": "modifier"
+    },
+    {
+      "dork": "cache: | example.com | github.com/login",
+      "description": "View Google's cached page copy",
+      "type": "advanced"
+    },
+    {
+      "dork": "related: | github.com | stackoverflow.com | owasp.org",
+      "description": "Find similar/related websites",
+      "type": "advanced"
+    },
+    {
+      "dork": "AROUND() | \"username\" AROUND(3) \"password\" | \"api\" AROUND(5) \"key\"",
+      "description": "Proximity search (words within N distance)",
+      "type": "advanced"
+    }
+  ],
+
+  "PRACTICAL OPERATOR COMBINATIONS": [
+    {
+      "dork": "site:github.com \"api_key\" filetype:env",
+      "description": "GitHub env files with API keys"
+    },
+    {
+      "dork": "site:pastebin.com \"password\" OR \"secret\" OR \"token\"",
+      "description": "Credential leaks on paste sites"
+    },
+    {
+      "dork": "intitle:\"index of\" \"wp-content\" OR \"wp-config.php\"",
+      "description": "WordPress directory listings"
+    },
+    {
+      "dork": "inurl:/api/v1/users ext:json -github -stackoverflow",
+      "description": "API user endpoints excluding noise sources"
+    },
+    {
+      "dork": "filetype:sql \"INSERT INTO\" \"users\" \"password\" -example",
+      "description": "SQL dumps with user credentials"
+    },
+    {
+      "dork": "\"BEGIN RSA PRIVATE KEY\" filetype:pem -github -gitlab",
+      "description": "Exposed RSA keys excluding code hosts"
+    }
+  ],
+
+  "=====================================================================": [],
+
+  "Platforms & Frameworks": [
+    {
+      "dork": "\"Powered by WordPress\" | \"wp-content\" | \"wp-admin\" | \"wp-login.php\"",
+      "description": "WordPress CMS installations and components",
+      "type": "cms",
+      "category": "wordpress"
+    },
+    {
+      "dork": "\"powered by Joomla\" | \"index.php?option=\" | \"com_content\" | \"Itemid=\"",
+      "description": "Joomla CMS installations and component patterns",
+      "type": "cms",
+      "category": "joomla"
+    },
+    {
+      "dork": "\"Drupal\" \"powered by\" | \"X-Generator: Drupal\" | \"/CHANGELOG.txt\" | \"drupalSettings\"",
+      "description": "Drupal CMS sites and version fingerprints",
+      "type": "cms",
+      "category": "drupal"
+    },
+    {
+      "dork": "intitle:\"TYPO3\" | \"TYPO3 CMS\" | \"typo3temp\"",
+      "description": "TYPO3 CMS installations",
+      "type": "cms",
+      "category": "typo3"
+    },
+    {
+      "dork": "\"Concrete5\" | \"concrete5\" | \"/application/config\"",
+      "description": "Concrete5 CMS sites",
+      "type": "cms",
+      "category": "concrete5"
+    },
+    {
+      "dork": "\"ExpressionEngine\" | \"expressionengine\" | \"/themes/ee\"",
+      "description": "ExpressionEngine CMS installations",
+      "type": "cms",
+      "category": "expressionengine"
+    },
+    {
+      "dork": "\"Craft CMS\" | \"craftcms\" | \"/cpresources/\"",
+      "description": "Craft CMS installations",
+      "type": "cms",
+      "category": "craftcms"
+    },
+    {
+      "dork": "\"October CMS\" | \"octobercms\" | \"/modules/system\"",
+      "description": "October CMS websites",
+      "type": "cms",
+      "category": "octobercms"
+    },
+    {
+      "dork": "\"ProcessWire\" | \"processwire\" | \"/site/templates/\"",
+      "description": "ProcessWire CMS sites",
+      "type": "cms",
+      "category": "processwire"
+    },
+    {
+      "dork": "\"SilverStripe\" | \"silverstripe\" | \"/framework\"",
+      "description": "SilverStripe CMS installations",
+      "type": "cms",
+      "category": "silverstripe"
+    },
+    {
+      "dork": "\"MODX\" | \"modx\" | \"/manager\"",
+      "description": "MODX Revolution/CMS",
+      "type": "cms",
+      "category": "modx"
+    },
+    {
+      "dork": "\"Umbraco\" | \"umbraco\" | \"/umbraco\"",
+      "description": "Umbraco CMS sites",
+      "type": "cms",
+      "category": "umbraco"
+    },
+    {
+      "dork": "\"Kentico\" | \"kentico\" | \"/CMS\"",
+      "description": "Kentico CMS installations",
+      "type": "cms",
+      "category": "kentico"
+    },
+    {
+      "dork": "\"Sitecore\" | \"sitecore\" | \"/sitecore\"",
+      "description": "Sitecore websites",
+      "type": "cms",
+      "category": "sitecore"
+    },
+    {
+      "dork": "\"dotCMS\" | \"dotcms\" | \"/dotCMS\"",
+      "description": "dotCMS installations",
+      "type": "cms",
+      "category": "dotcms"
+    },
+    {
+      "dork": "\"DNN\" | \"DotNetNuke\" | \"/DesktopModules/\"",
+      "description": "DNN (DotNetNuke) CMS",
+      "type": "cms",
+      "category": "dnn"
+    },
+    {
+      "dork": "\"Blogger\" | \"blogspot.com\" | \"blogspot.\"",
+      "description": "Blogger/Blogspot blogs",
+      "type": "blogging",
+      "category": "blogger"
+    },
+    {
+      "dork": "\"Ghost\" \"powered by\" | \"ghost.org\" | \"/ghost/\"",
+      "description": "Ghost publishing platform",
+      "type": "blogging",
+      "category": "ghost"
+    },
+    {
+      "dork": "\"Medium\" | \"medium.com\" | \"@medium\"",
+      "description": "Medium publications",
+      "type": "blogging",
+      "category": "medium"
+    },
+    {
+      "dork": "\"Tumblr\" | \"tumblr.com\" | \"t.umblr.com\"",
+      "description": "Tumblr blogs",
+      "type": "blogging",
+      "category": "tumblr"
+    },
+    {
+      "dork": "\"Shopify\" | \"myshopify.com\" | \"shopify.com\"",
+      "description": "Shopify e-commerce stores",
+      "type": "ecommerce",
+      "category": "shopify"
+    },
+    {
+      "dork": "\"Magento\" | \"magento\" | \"/skin/frontend\" | \"/catalog/product\"",
+      "description": "Magento online stores",
+      "type": "ecommerce",
+      "category": "magento"
+    },
+    {
+      "dork": "\"PrestaShop\" | \"prestashop\" | \"/prestashop\"",
+      "description": "PrestaShop e-commerce",
+      "type": "ecommerce",
+      "category": "prestashop"
+    },
+    {
+      "dork": "\"WooCommerce\" | \"woocommerce\" | \"/wp-content/plugins/woocommerce\"",
+      "description": "WooCommerce stores",
+      "type": "ecommerce",
+      "category": "woocommerce"
+    },
+    {
+      "dork": "\"Squarespace\" | \"squarespace.com\" | \"sqsp\"",
+      "description": "Squarespace websites",
+      "type": "website-builder",
+      "category": "squarespace"
+    },
+    {
+      "dork": "\"Wix\" | \"wix.com\" | \"wixsite.com\"",
+      "description": "Wix websites",
+      "type": "website-builder",
+      "category": "wix"
+    },
+    {
+      "dork": "\"Weebly\" | \"weebly.com\" | \"weeblysite.com\"",
+      "description": "Weebly websites",
+      "type": "website-builder",
+      "category": "weebly"
+    },
+    {
+      "dork": "\"Webflow\" | \"webflow.com\" | \"webflow.io\"",
+      "description": "Webflow websites",
+      "type": "website-builder",
+      "category": "webflow"
+    },
+    {
+      "dork": "\"Bubble\" | \"bubble.io\" | \"bubbleapps.io\"",
+      "description": "Bubble.io apps",
+      "type": "website-builder",
+      "category": "bubble"
+    },
+    {
+      "dork": "\"Hugo\" \"generated\" | \"hugo\" | \"/public/\"",
+      "description": "Hugo static sites",
+      "type": "ssg",
+      "category": "hugo"
+    },
+    {
+      "dork": "\"Jekyll\" | \"jekyllrb.com\" | \"/_posts/\" | \"/_layouts/\"",
+      "description": "Jekyll static sites",
+      "type": "ssg",
+      "category": "jekyll"
+    },
+    {
+      "dork": "\"Hexo\" | \"hexo.io\" | \"/_posts/\"",
+      "description": "Hexo static sites",
+      "type": "ssg",
+      "category": "hexo"
+    },
+    {
+      "dork": "\"Gatsby\" | \"gatsbyjs\" | \"/.cache/\" | \"/public/\"",
+      "description": "GatsbyJS sites",
+      "type": "ssg",
+      "category": "gatsby"
+    },
+    {
+      "dork": "\"Next.js\" | \"nextjs\" | \"_next/static\" | \"vercel\"",
+      "description": "Next.js applications",
+      "type": "ssg",
+      "category": "nextjs"
+    },
+    {
+      "dork": "\"Nuxt.js\" | \"nuxtjs\" | \"_nuxt\" | \"/.nuxt/\"",
+      "description": "Nuxt.js applications",
+      "type": "ssg",
+      "category": "nuxtjs"
+    },
+    {
+      "dork": "\"Eleventy\" | \"11ty\" | \"11ty.dev\"",
+      "description": "Eleventy (11ty) sites",
+      "type": "ssg",
+      "category": "eleventy"
+    },
+    {
+      "dork": "\"Grav\" | \"getgrav.org\" | \"/user/pages/\"",
+      "description": "Grav flat-file CMS",
+      "type": "ssg",
+      "category": "grav"
+    },
+    {
+      "dork": "\"Kirby\" | \"getkirby.com\" | \"/kirby/\"",
+      "description": "Kirby CMS",
+      "type": "ssg",
+      "category": "kirby"
+    },
+    {
+      "dork": "\"Statamic\" | \"statamic\" | \"/statamic/\"",
+      "description": "Statamic CMS",
+      "type": "ssg",
+      "category": "statamic"
+    },
+    {
+      "dork": "\"Laravel\" | \"laravel.com\" | \"/vendor/laravel\" | \"/storage/logs\"",
+      "description": "Laravel PHP framework",
+      "type": "framework",
+      "category": "laravel"
+    },
+    {
+      "dork": "\"Django\" | \"django\" | \"/static/admin\" | \"csrftoken\"",
+      "description": "Django Python framework",
+      "type": "framework",
+      "category": "django"
+    },
+    {
+      "dork": "\"Flask\" | \"flask\" | \"werkzeug\" | \"/static/\"",
+      "description": "Flask Python framework",
+      "type": "framework",
+      "category": "flask"
+    },
+    {
+      "dork": "\"Ruby on Rails\" | \"rails\" | \"rails_env\" | \"/assets/application\"",
+      "description": "Ruby on Rails apps",
+      "type": "framework",
+      "category": "rails"
+    },
+    {
+      "dork": "\"Spring Framework\" | \"springframework\" | \"/spring/\" | \"@SpringBootApplication\"",
+      "description": "Spring Java framework",
+      "type": "framework",
+      "category": "spring"
+    },
+    {
+      "dork": "\"Node.js\" | \"nodejs\" | \"express\" | \"/node_modules/\"",
+      "description": "Node.js applications",
+      "type": "framework",
+      "category": "nodejs"
+    },
+    {
+      "dork": "\"React\" | \"react\" | \"react-dom\" | \"_react\" | \"react.production.min.js\"",
+      "description": "React applications",
+      "type": "framework",
+      "category": "react"
+    },
+    {
+      "dork": "\"Vue.js\" | \"vue\" | \"vuejs\" | \"/dist/vue\" | \"__VUE__\"",
+      "description": "Vue.js applications",
+      "type": "framework",
+      "category": "vuejs"
+    },
+    {
+      "dork": "\"Angular\" | \"angular\" | \"ng-version\" | \"/angular/\"",
+      "description": "Angular applications",
+      "type": "framework",
+      "category": "angular"
+    },
+    {
+      "dork": "\"Svelte\" | \"svelte\" | \"svelte.dev\" | \"/build/bundle\"",
+      "description": "Svelte applications",
+      "type": "framework",
+      "category": "svelte"
+    },
+    {
+      "dork": "\"serverless\" | \"function\" | \"lambda\" | \"cloud function\" | \"azure function\"",
+      "description": "Serverless functions and FaaS platforms",
+      "type": "cloud",
+      "category": "serverless"
+    },
+    {
+      "dork": "\"GraphQL\" | \"endpoint\" | \"query\" | \"mutation\" | \"/graphql\" | \"/graphiql\"",
+      "description": "GraphQL API endpoints",
+      "type": "cloud",
+      "category": "graphql"
+    },
+    {
+      "dork": "\"OAuth\" | \"config\" | \"oauth2\" | \"openid\" | \"authorization server\"",
+      "description": "OAuth configuration files and endpoints",
+      "type": "cloud",
+      "category": "oauth"
+    },
+    {
+      "dork": "\".github/workflows\" | \"github/workflows\" | \"actions\" | \"workflow_dispatch\"",
+      "description": "GitHub Actions workflows",
+      "type": "cloud",
+      "category": "ci-cd"
+    },
+    {
+      "dork": "\"terraform\" | \".tf\" | \"terraform.tfstate\" | \"provider\" \"resource\"",
+      "description": "Terraform configuration and IaC files",
+      "type": "cloud",
+      "category": "iac"
+    },
+    {
+      "dork": "\"firebase\" | \"config\" | \"google-services.json\" | \"GoogleService-Info.plist\" | \"firebaseio.com\"",
+      "description": "Firebase mobile backends and configs",
+      "type": "cloud",
+      "category": "mobile-backend"
+    },
+    {
+      "dork": "\"STUN\" | \"server\" | \"TURN\" | \"iceServers\" | \"webrtc\"",
+      "description": "STUN/TURN servers and WebRTC infrastructure",
+      "type": "cloud",
+      "category": "webrtc"
+    },
+    {
+      "dork": "\"Zero Trust\" | \"config\" | \"ZTNA\" | \"SASE\" | \"SDP\"",
+      "description": "Zero Trust configuration and architecture",
+      "type": "cloud",
+      "category": "zero-trust"
+    },
+    {
+      "dork": "\"PII\" | \"exposed\" | \"personally identifiable\" | \"SSN\" | \"social security\" | \"dob\" | \"date of birth\"",
+      "description": "Exposed PII data",
+      "type": "data",
+      "category": "pii"
+    },
+    {
+      "dork": "\"PHI\" | \"healthcare\" | \"HIPAA\" | \"medical record\" | \"patient data\" | \"EHR\" | \"EMR\"",
+      "description": "Healthcare data exposure",
+      "type": "data",
+      "category": "phi"
+    },
+    {
+      "dork": "\"financial\" | \"records\" | \"bank\" | \"credit card\" | \"transaction\" | \"account number\" | \"routing number\"",
+      "description": "Financial records exposure",
+      "type": "data",
+      "category": "financial"
+    },
+    {
+      "dork": "\"firmware\" | \".bin\" | \".img\" | \".rom\" | \"flash\" | \"embedded\" | \"IoT\"",
+      "description": "Firmware image files",
+      "type": "emerging",
+      "category": "firmware"
+    },
+    {
+      "dork": "\"SCADA\" | \"HMI\" | \"ICS\" | \"industrial\" | \"control system\" | \"modbus\" | \"dnp3\"",
+      "description": "SCADA/OT systems",
+      "type": "emerging",
+      "category": "scada"
+    },
+    {
+      "dork": "\"blockchain\" | \"node\" | \"ethereum\" | \"bitcoin\" | \"smart contract\" | \"web3\" | \"defi\"",
+      "description": "Blockchain nodes and infrastructure",
+      "type": "emerging",
+      "category": "blockchain"
+    },
+    {
+      "dork": "\"OpenAI\" | \"API key\" | \"sk-\" | \"chatgpt\" | \"gpt-3\" | \"gpt-4\" | \"openai.com\"",
+      "description": "AI/LLM API keys and configurations",
+      "type": "emerging",
+      "category": "ai-api"
+    }
+  ],
+
+  "=======================================================================": [],
+
+  "": [],
+
+  "========================================================================": [],
+
+  "General Google Dorking 👇👇": [],
+
+  "=========================================================================": [],
+
+  "Sensitive Files": [
+    {
+      "dork": "filetype:sql | intext:password | intext:\"INSERT INTO\" | \"-- Dump of database\" | \"CREATE TABLE\" | \"VALUES (\"",
+      "description": "SQL database dumps with credentials and schemas"
+    },
+    {
+      "dork": "filetype:env | DB_PASSWORD | DATABASE_URL | SECRET_KEY | API_KEY | AWS_",
+      "description": "Environment files containing secrets and credentials"
+    },
+    {
+      "dork": "filetype:log | intext:password | \"Login failed\" | \"Authentication\" | \"error\" | \"exception\"",
+      "description": "Log files with authentication failures and errors"
+    },
+    {
+      "dork": "filetype:txt | intext:\"api_key\" | intext:\"password=\" | intext:\"token\" | intext:\"secret\" | \"credentials\" | \"backup\" | \"dump\"",
+      "description": "Text files containing secrets, credentials, and backups"
+    },
+    {
+      "dork": "filetype:ini | intext:\"password=\" | \"[database]\" | \"host=\" | \"user=\"",
+      "description": "INI configuration files with credentials"
+    },
+    {
+      "dork": "filetype:yml | intext:\"password:\" | intext:\"secret:\" | intext:\"token:\" | \"database:\" | \"aws:\"",
+      "description": "YAML configuration files with secrets"
+    },
+    {
+      "dork": "filetype:json | intext:\"apikey\" | intext:\"password\" | intext:\"secret\" | \"config\" | \"credentials\"",
+      "description": "JSON files containing API keys and credentials"
+    },
+    {
+      "dork": "filetype:xml | intext:\"password\" | \"connectionString\" | \"appSettings\" | \"web.config\"",
+      "description": "XML configuration files with credentials"
+    },
+    {
+      "dork": "ext:sql | mysql dump | postgresql dump | mssql dump | oracle dump",
+      "description": "SQL database dump files by engine"
+    },
+    {
+      "dork": "ext:sqlite | \"dump\"",
+      "description": "SQLite database dumps"
+    },
+    {
+      "dork": "ext:bak | intext:\"password\" | \"database\" | \"backup\" | \"config\" | \"dump\"",
+      "description": "Backup files containing sensitive data"
+    },
+    {
+      "dork": "filetype:pem | private key | \"RSA PRIVATE KEY\" | \"BEGIN PRIVATE KEY\" | \"BEGIN RSA\" | \"BEGIN CERTIFICATE\"",
+      "description": "PEM certificate and private key files"
+    },
+    {
+      "dork": "filetype:ppk | private key | \"PuTTY\" | \"ssh\"",
+      "description": "PuTTY private key files"
+    },
+    {
+      "dork": "filetype:key | private | \"BEGIN RSA\" | \"PRIVATE KEY\"",
+      "description": "SSH/RSA private key files"
+    },
+    {
+      "dork": "filetype:pfx | certificate | \"PKCS\"",
+      "description": "PKCS#12 certificate bundles"
+    },
+    {
+      "dork": "filetype:cer | ssl | \"BEGIN CERTIFICATE\"",
+      "description": "SSL certificate files (CER format)"
+    },
+    {
+      "dork": "filetype:crt | certificate",
+      "description": "SSL certificate files (CRT format)"
+    },
+    {
+      "dork": "filetype:jks | keystore",
+      "description": "Java keystore files"
+    },
+    {
+      "dork": "filetype:cfg | intext:\"pass\" | \"database\" | \"server\" | \"[section]\"",
+      "description": "Generic configuration files"
+    },
+    {
+      "dork": "filetype:conf | password | \"mysql\" | \"apache\" | \"nginx\"",
+      "description": "Server configuration files"
+    },
+    {
+      "dork": "filetype:properties | intext:password | \"db.\" | \"jdbc\" | \"secret\"",
+      "description": "Java properties files with credentials"
+    },
+    {
+      "dork": "filetype:rdp | remote desktop | \"full address\" | \"username\"",
+      "description": "Remote Desktop connection files"
+    },
+    {
+      "dork": "filetype:vpn | ovpn | \"client\" | \"remote\"",
+      "description": "VPN configuration files"
+    },
+    {
+      "dork": "filetype:csv | password | \"username,password\" | \"email,password\"",
+      "description": "CSV credential dumps"
+    },
+    {
+      "dork": "filetype:xls | password",
+      "description": "Excel files with passwords (XLS)"
+    },
+    {
+      "dork": "filetype:xlsx | password",
+      "description": "Excel files with passwords (XLSX)"
+    },
+    {
+      "dork": "filetype:doc | password",
+      "description": "Word documents with passwords (DOC)"
+    },
+    {
+      "dork": "filetype:docx | password",
+      "description": "Word documents with passwords (DOCX)"
+    },
+    {
+      "dork": "filetype:pdf | password",
+      "description": "PDF files containing passwords"
+    },
+    {
+      "dork": "filetype:zip | \"password\"",
+      "description": "ZIP archives with password references"
+    },
+    {
+      "dork": "filetype:rar | \"password\"",
+      "description": "RAR archives with password references"
+    },
+    {
+      "dork": "filetype:7z | \"password\"",
+      "description": "7z archives with password references"
+    },
+    {
+      "dork": "filetype:tar.gz | \"config\"",
+      "description": "Gzipped tar archives with configs"
+    },
+    {
+      "dork": "filetype:tgz | \"database\"",
+      "description": "Compressed database archives"
+    }
+  ],
+
+  "Database Exposures": [
+    {
+      "dork": "inurl:phpmyadmin | /index.php | /main.php | /phpmyadmin.php | /",
+      "description": "phpMyAdmin installations and directories"
+    },
+    {
+      "dork": "intitle:\"phpMyAdmin\" | \"Welcome to phpMyAdmin\"",
+      "description": "phpMyAdmin interface titles"
+    },
+    {
+      "dork": "intitle:\"phpPgAdmin\" | \"- Login\" | \"PostgreSQL\"",
+      "description": "phpPgAdmin interfaces"
+    },
+    {
+      "dork": "intitle:\"MongoDB\" | \"Express\" | \"admin\"",
+      "description": "MongoDB web interfaces"
+    },
+    {
+      "dork": "inurl: | \":8080\" intitle:\"CouchDB\" | \":5984/_utils\"",
+      "description": "CouchDB interfaces (Futon/Fauxton)"
+    },
+    {
+      "dork": "intitle:\"Redis\" | \"Admin\" | \"management\"",
+      "description": "Redis administration interfaces"
+    },
+    {
+      "dork": "inurl: | /adminer.php | /adminer/",
+      "description": "Adminer database tool"
+    },
+    {
+      "dork": "inurl: | /db/ | /database/ | /sql/ | /mysql/ | /pgsql/ | /mssql/ | /oracle/ | /mongodb/ | /redis/",
+      "description": "Database-related directories"
+    },
+    {
+      "dork": "intitle: | \"Database Manager\" | \"Database Administrator\" | \"SQL Manager\" | \"MySQL Administrator\"",
+      "description": "Generic database admin tools"
+    },
+    {
+      "dork": "intitle: | \"phpLiteAdmin\" | \"SQLite Manager\" | \"DB Admin\" | \"Web Database\" | \"Database Viewer\" | \"SQL Browser\" | \"Database Console\"",
+      "description": "SQLite and generic DB viewers"
+    },
+    {
+      "dork": "inurl: | /dba/ | /dbadmin/ | /database/admin/",
+      "description": "DBA/admin directories"
+    },
+    {
+      "dork": "intitle: | \"Database Backup\" | \"Database Restore\" | \"Database Export\" | \"Database Import\" | \"MySQL Query\" | \"SQL Query\" | \"Database Monitor\" | \"Database Status\"",
+      "description": "Database operations and monitoring"
+    }
+  ],
+  "Admin Panels": [
+    {
+      "dork": "inurl:admin/login. | php | asp | aspx | jsp | cgi",
+      "description": "Admin login pages by extension"
+    },
+    {
+      "dork": "inurl:admin/index. | php | html | asp",
+      "description": "Admin index pages by extension"
+    },
+    {
+      "dork": "intitle: | \"admin panel\" | \"administrator panel\" | \"admin login\" | \"administrator login\" | \"admin area\" | \"administration\" | \"admin console\" | \"admin dashboard\" | \"admin portal\" | \"admin interface\"",
+      "description": "Admin panel title variations"
+    },
+    {
+      "dork": "inurl: | /admin/ index of | /administrator/ index of",
+      "description": "Admin directory listings"
+    },
+    {
+      "dork": "inurl: | /wp-admin/ | /wp-admin/admin.php | /wp-admin/login.php",
+      "description": "WordPress admin interfaces"
+    },
+    {
+      "dork": "inurl: | /administrator/ | /administrator/index.php",
+      "description": "Joomla admin interfaces"
+    },
+    {
+      "dork": "inurl: | /user/login | /user/register",
+      "description": "Drupal admin interfaces"
+    },
+    {
+      "dork": "inurl: | /admin_area/ | /admin_area/login.php | /console/",
+      "description": "Custom admin areas"
+    },
+    {
+      "dork": "inurl: | /cpanel/ | /whm/ | /plesk/ | /directadmin/ | /webmin/",
+      "description": "Hosting control panels"
+    },
+    {
+      "dork": "inurl: | /vsphere/ | /vcenter/ | /manager/html | /jmx-console/ | /web-console/",
+      "description": "Enterprise/application server consoles"
+    },
+    {
+      "dork": "inurl:/admin/ | config/ | settings/ | users/ | tools/ | system/ | backup/ | logs/ | database/ | security/ | network/ | server/ | email/ | files/ | media/",
+      "description": "Admin subdirectory paths"
+    },
+    {
+      "dork": "intitle: | \"Site Administration\" | \"Website Admin\" | \"Content Management\" | \"Control Panel\" | \"Management Console\"",
+      "description": "CMS/administration titles"
+    }
+  ],
+  "Vulnerable Files": [
+    {
+      "dork": "inurl:/etc/ | passwd | shadow | hosts | group | motd | issue",
+      "description": "Unix/Linux sensitive system files"
+    },
+    {
+      "dork": "filetype:log | \"GET /\" | \"POST /\" | \"PUT /\" | \"DELETE /\" | \"HEAD /\"",
+      "description": "Web server access logs with HTTP methods"
+    },
+    {
+      "dork": "inurl:.git/ | config | HEAD | index | logs/ | objects/",
+      "description": "Git repository exposures"
+    },
+    {
+      "dork": "inurl: | .svn/entries | .hg/",
+      "description": "SVN/Mercurial exposures"
+    },
+    {
+      "dork": "inurl:.env | filetype:env | .env.example | .env.local | .env.production | .env.development",
+      "description": "Environment file exposures"
+    },
+    {
+      "dork": "inurl: | /backup/ | /backups/ | /dump/ | /dumps/ | /sql/ | /config/ | /configs/ | /configuration/",
+      "description": "Backup and configuration directories"
+    },
+    {
+      "dork": "inurl: | /temp/ | /tmp/ | /cache/ | /caches/ | /data/ | /uploads/ | /files/",
+      "description": "Temporary/data storage directories"
+    },
+    {
+      "dork": "inurl: | /private/ | /secret/ | /hidden/ | /secure/ | /protected/ | /archive/ | /archives/ | /old/ | /oldfiles/",
+      "description": "Sensitive/protected directories"
+    },
+    {
+      "dork": "inurl: | /test/ | /testing/ | /dev/ | /development/ | /staging/ | /demo/ | /beta/ | /alpha/ | /debug/",
+      "description": "Development/test environment exposures"
+    },
+    {
+      "dork": "inurl: | /phpinfo.php | /test.php | /info.php | /server-status | /server-info",
+      "description": "Information disclosure pages"
+    },
+    {
+      "dork": "inurl: | /robots.txt | /sitemap.xml | /crossdomain.xml | /clientaccesspolicy.xml",
+      "description": "Metadata/configuration files"
+    }
+  ],
+
+  "Error Messages": [
+    {
+      "dork": "\"SQL syntax\" | \"You have an error in your SQL syntax\" | \"mysql_fetch_array()\" | \"mysql_num_rows()\" | \"mysql_query()\" | \"Warning: mysql\" | \"Warning: mysqli\"",
+      "description": "MySQL/SQL injection error messages"
+    },
+    {
+      "dork": "\"Warning: pg_\" | \"Warning: odbc_\"",
+      "description": "PostgreSQL/ODBC warnings"
+    },
+    {
+      "dork": "\"Uncaught Exception\" | \"stack trace:\" | \"at line\" | \"in file\" | \"Fatal error:\" | \"Parse error:\" | \"Compile error:\" | \"Runtime error:\"",
+      "description": "Application exception and stack trace disclosures"
+    },
+    {
+      "dork": "\"internal server error\" | \"500 internal server error\" | \"500 error\"",
+      "description": "HTTP 500 server errors"
+    },
+    {
+      "dork": "\"404 not found\" | \"404 error\"",
+      "description": "HTTP 404 errors"
+    },
+    {
+      "dork": "\"403 forbidden\" | \"403 error\"",
+      "description": "HTTP 403 forbidden errors"
+    },
+    {
+      "dork": "\"401 unauthorized\" | \"400 bad request\" | \"502 bad gateway\" | \"503 service unavailable\" | \"504 gateway timeout\"",
+      "description": "Other HTTP status code errors"
+    },
+    {
+      "dork": "\"error occurred\" | \"an error occurred\" | \"error processing\" | \"error handling\" | \"error page\" | \"error report\"",
+      "description": "Generic error messages"
+    },
+    {
+      "dork": "\"debug information\" | \"debug mode\" | \"development mode\" | \"test mode\"",
+      "description": "Debug/development mode disclosures"
+    },
+    {
+      "dork": "\"under construction\" | \"coming soon\" | \"maintenance mode\" | \"site down\" | \"temporarily unavailable\"",
+      "description": "Site status/maintenance pages"
+    }
+  ],
+  "API Keys & Credentials": [
+    {
+      "dork": "\"api_key\" | \"api_key=\" | \"apikey=\" | \"access_key=\" | \"secret_key=\" | \"secret=\" | \"secret\" \"key\"",
+      "description": "Generic API/secret keys"
+    },
+    {
+      "dork": "\"aws_access_key_id\" | \"aws_secret_access_key\" | \"AKIA\" | \"ASIA\"",
+      "description": "AWS credentials and key patterns"
+    },
+    {
+      "dork": "\"ghp_\" | \"gho_\" | \"ghu_\" | \"ghs_\" | \"github_pat_\"",
+      "description": "GitHub personal access tokens"
+    },
+    {
+      "dork": "\"sk_live\" | \"sk_test\" | \"rk_live\" | \"rk_test\" | \"pk_live\" | \"pk_test\" | \"stripe_api_key\"",
+      "description": "Stripe payment API keys"
+    },
+    {
+      "dork": "\"password\" | \"password=\" | \"passwd=\" | \"pwd=\" | \"password\" \"token\"",
+      "description": "Password parameters and exposures"
+    },
+    {
+      "dork": "\"private_key\" | \"private_key=\" | \"encryption_key\" | \"encryption_key=\" | \"BEGIN RSA PRIVATE KEY\" | \"BEGIN PRIVATE KEY\"",
+      "description": "Private/encryption keys"
+    },
+    {
+      "dork": "\"oauth_token\" | \"oauth_token_secret\" | \"bearer_token\" | \"jwt_token\" | \"access_token\" | \"refresh_token\" | \"session_token\" | \"auth_token\" | \"security_token\"",
+      "description": "OAuth/JWT/auth tokens"
+    },
+    {
+      "dork": "\"x-api-key\" | \"x-auth-token\" | \"authorization: bearer\" | \"authorization: basic\"",
+      "description": "Auth headers and tokens"
+    },
+    {
+      "dork": "\"client_id\" | \"client_secret\" | \"consumer_key\" | \"consumer_secret\" | \"app_id\" | \"app_secret\"",
+      "description": "OAuth client/application credentials"
+    },
+    {
+      "dork": "\"firebase\" | \"firebase_key\" | \"firebase_secret\" | \"google_api_key\" | \"google_secret\"",
+      "description": "Google/Firebase API keys"
+    },
+    {
+      "dork": "\"facebook_app_id\" | \"facebook_secret\" | \"twitter_api_key\" | \"twitter_secret\" | \"linkedin_api_key\" | \"linkedin_secret\" | \"instagram_client_id\" | \"instagram_secret\"",
+      "description": "Social media API credentials"
+    },
+    {
+      "dork": "\"slack_token\" | \"slack_secret\" | \"discord_token\" | \"discord_secret\" | \"telegram_bot_token\" | \"telegram_api_id\" | \"telegram_api_hash\"",
+      "description": "Messaging/chat platform tokens"
+    },
+    {
+      "dork": "\"twilio_account_sid\" | \"twilio_auth_token\" | \"sendgrid_api_key\" | \"mailgun_api_key\" | \"mailchimp_api_key\"",
+      "description": "SMS/email service API keys"
+    },
+    {
+      "dork": "\"paypal_client_id\" | \"paypal_secret\" | \"braintree_token\" | \"authorize.net\" | \"square_token\" | \"quickbooks_token\" | \"xero_token\"",
+      "description": "Payment/gateway API credentials"
+    },
+    {
+      "dork": "\"freshdesk_token\" | \"zendesk_token\" | \"salesforce_token\" | \"hubspot_token\" | \"shopify_token\" | \"woocommerce_key\" | \"magento_token\" | \"prestashop_token\" | \"opencart_token\" | \"joomla_token\" | \"drupal_token\" | \"wordpress_token\"",
+      "description": "SaaS/CRM/e-commerce platform tokens"
+    }
+  ],
+  "Camera & IoT": [
+    {
+      "dork": "inurl:\"/view.shtml\" | \"/viewer.shtml\" | \"/live.shtml\" | \"/video.shtml\"",
+      "description": "Camera live feed endpoints (shtml)"
+    },
+    {
+      "dork": "inurl:\"/mjpg/video.mjpg\" | \"axis-cgi/mjpg\" | \"axis-cgi/jpg\"",
+      "description": "Axis/MJPEG camera streams"
+    },
+    {
+      "dork": "inurl:\"/cgi-bin/guestimage.html\" | \"/cgi-bin/images.cgi\" | \"/cgi-bin/video.cgi\" | \"/videostream.cgi\" | \"/snapshot.cgi\" | \"/image.cgi\"",
+      "description": "CGI-based camera/image endpoints"
+    },
+    {
+      "dork": "inurl:\"/webcam\" | \"/webcams/\" | \"/cam\" | \"/camera\" | \"/cameras\" | \"/video\" | \"/stream\"",
+      "description": "Camera/video directory paths"
+    },
+    {
+      "dork": "intitle:\"webcamXP\" | \"webcam 7\" | \"webcam\" | \"live webcam\"",
+      "description": "Webcam software interfaces"
+    },
+    {
+      "dork": "intitle:\"Live View\" | \"Live Feed\" | \"Live Stream\" | \"Live Camera\"",
+      "description": "Live camera view titles"
+    },
+    {
+      "dork": "intitle:\"DVR\" | \"DVR Viewer\" | \"DVR WebClient\" | \"NVR\" | \"CCTV\" | \"Security Camera\" | \"Surveillance\"",
+      "description": "DVR/NVR/CCTV systems"
+    },
+    {
+      "dork": "intitle:\"IP Camera\" | \"Network Camera\" | \"Wireless Camera\" | \"Smart Camera\" | \"Baby Monitor\" | \"Pet Camera\" | \"Doorbell\" \"camera\" | \"Traffic Camera\" | \"Weather Camera\" | \"Wildlife Camera\"",
+      "description": "Specialized camera types"
+    },
+    {
+      "dork": "intitle:\"Hikvision\" | \"Dahua\" | \"Avtech\" | \"Foscam\" | \"TP-Link\" \"camera\" | \"D-Link\" \"camera\" | \"Linksys\" \"camera\" | \"Netgear\" \"camera\" | \"Belkin\" \"camera\" | \"Amcrest\" | \"YI Camera\" | \"Xiaomi\" \"camera\"",
+      "description": "Brand-specific camera interfaces"
+    },
+    {
+      "dork": "inurl:\"/onvif\" | \"/rtsp\" | \"/rtp\" | \"/sdp\"",
+      "description": "ONVIF/RTSP/RTP streaming protocols"
+    },
+    {
+      "dork": "intitle:\"Streaming Server\" | \"Media Server\" | \"Video Server\" | \"Camera Server\"",
+      "description": "Media streaming servers"
+    }
+  ],
+  "Social Media": [
+    {
+      "dork": "\"powered by vBulletin\" | \"powered by phpBB\" | \"powered by SMF\" | \"powered by MyBB\" | \"powered by Discourse\" | \"powered by XenForo\" | \"powered by IP.Board\" | \"powered by bbPress\"",
+      "description": "Forum software footprints"
+    },
+    {
+      "dork": "inurl:\"/profile.php?id=\" | \"/user.php?id=\" | \"/member.php?id=\" | \"/viewprofile.php\" | \"/showuser.php\"",
+      "description": "User/profile page patterns"
+    },
+    {
+      "dork": "\"memberlist.php\" | \"memberslist.php\" | \"userlist.php\" | \"userinfo.php\" | \"userinfo.asp\" | \"userinfo.aspx\" | \"member.php\" | \"member.asp\" | \"member.aspx\" | \"users.php\" | \"users.asp\" | \"users.aspx\"",
+      "description": "User/member management pages"
+    },
+    {
+      "dork": "\"viewtopic.php\" | \"showthread.php\" | \"thread.php\" | \"topic.php\" | \"forum.php\" | \"board.php\" | \"index.php?action=profile\" | \"index.php?action=register\" | \"index.php?action=login\" | \"index.php?action=post\"",
+      "description": "Forum thread/topic actions"
+    },
+    {
+      "dork": "inurl:\"/forum/\" | \"/forums/\" | \"/community/\" | \"/discussion/\" | \"/board/\" | \"/boards/\" | \"/message/\" | \"/messages/\" | \"/topic/\" | \"/topics/\" | \"/thread/\" | \"/threads/\" | \"/post/\" | \"/posts/\" | \"/comment/\" | \"/comments/\"",
+      "description": "Forum/community directory paths"
+    },
+    {
+      "dork": "intitle:\"Discussion Forum\" | \"Online Community\" | \"Message Board\" | \"Bulletin Board\" | \"Forum Index\" | \"Forum Home\" | \"Forum List\" | \"Forum Categories\"",
+      "description": "Forum index/title pages"
+    },
+    {
+      "dork": "intitle:\"Recent Posts\" | \"New Threads\" | \"Active Topics\" | \"Popular Topics\" | \"Hot Topics\" | \"Latest Posts\" | \"Most Viewed\" | \"Most Replies\"",
+      "description": "Forum activity listings"
+    },
+    {
+      "dork": "intitle:\"User Profiles\" | \"Member Profiles\" | \"User Gallery\" | \"Member Gallery\" | \"Photo Gallery\" | \"Image Gallery\" | \"Video Gallery\" | \"Media Gallery\"",
+      "description": "User/gallery/profile pages"
+    },
+    {
+      "dork": "\"search.php?search_id=\" | \"search.php?keywords=\" | \"search.php?terms=\" | \"search.php?query=\"",
+      "description": "Forum search parameters"
+    }
+  ],
+  "Cloud Services": [
+    {
+      "dork": "\"s3.amazonaws.com\" | \"s3://\" | \"bucket\" amazonaws",
+      "description": "AWS S3 buckets and storage"
+    },
+    {
+      "dork": "\"blob.core.windows.net\" | \"windows.net/\" | \"azurewebsites.net\" | \"azurewebsites.net/\" | \"azure functions\"",
+      "description": "Microsoft Azure services"
+    },
+    {
+      "dork": "\"storage.googleapis.com\" | \"googleapis.com/\" | \"firebaseio.com\" | \"firebaseapp.com\" | \"appspot.com\" | \"appspot.com/\" | \"cloud run\" | \"cloud functions\" | \"google functions\"",
+      "description": "Google Cloud Platform services"
+    },
+    {
+      "dork": "\"cloudfront.net\" | \"cloudfront.net/\"",
+      "description": "AWS CloudFront CDN"
+    },
+    {
+      "dork": "\"r2.cloudflarestorage.com\" | \"cloudflare.com\"",
+      "description": "Cloudflare storage and CDN"
+    },
+    {
+      "dork": "\"backblazeb2.com\" | \"digitaloceanspaces.com\" | \"wasabisys.com\" | \"linodeobjects.com\" | \"scw.cloud\"",
+      "description": "Alternative object storage providers"
+    },
+    {
+      "dork": "\"oraclecloud.com\" | \"ibmcloud.com\" | \"alibabacloud.com\" | \"tencentcloud.com\"",
+      "description": "Enterprise cloud providers"
+    },
+    {
+      "dork": "\"cloudinary.com\" | \"imgix.net\" | \"fastly.net\" | \"akamai.net\" | \"cdn77.com\" | \"keycdn.com\" | \"bunny.net\" | \"stackpath.com\" | \"limelight.com\" | \"edgecast.com\" | \"cdn.net\" | \"cdn77.org\"",
+      "description": "CDN and media delivery networks"
+    },
+    {
+      "dork": "\"cloudfunctions.net\" | \"cloudfunctions.net/\" | \"lambda\" \"aws\" | \"openwhisk\" | \"kubeless\" | \"fission\" | \"openfaas\" | \"knative\"",
+      "description": "Serverless/function-as-a-service platforms"
+    },
+    {
+      "dork": "\"vercel.com\" | \"netlify.com\" | \"render.com\" | \"fly.io\" | \"railway.app\" | \"replit.com\" | \"glitch.com\" | \"codesandbox.io\" | \"stackblitz.com\" | \"gitpod.io\" | \"github.dev\" | \"codeanywhere.com\" | \"codenvy.com\" | \"koding.com\" | \"nitrous.io\" | \"c9.io\"",
+      "description": "Developer platforms and cloud IDEs"
+    },
+    {
+      "dork": "\"hosting\" \"cloud\" | \"storage\" \"cloud\" | \"compute\" \"cloud\" | \"serverless\" | \"function\" \"cloud\" | \"cloud.net\" | \"cloud.com\"",
+      "description": "Generic cloud service indicators"
+    }
+  ],
+
+  "GitHub Exposures": [
+    {
+      "dork": "\"github.com\" | inurl:\"/blob/\" | \"/raw/\" | \"/tree/\" | \"/commit/\" | \"/pull/\" | \"/issues/\" | \"/releases/\" | \"/actions/\" | \"/projects/\" | \"/wiki/\"",
+      "description": "GitHub repository endpoints and content"
+    },
+    {
+      "dork": "\"gist.github.com\" | \"gist.githubusercontent.com\"",
+      "description": "GitHub Gists and raw gist content"
+    },
+    {
+      "dork": "\"github.io\" | \"githubpages.com\"",
+      "description": "GitHub Pages deployments"
+    },
+    {
+      "dork": "\"gitlab.com\" | \"gitlab.io\"",
+      "description": "GitLab repositories and pages"
+    },
+    {
+      "dork": "\"bitbucket.org\" | \"sourceforge.net\"",
+      "description": "Alternative code hosting platforms"
+    },
+    {
+      "dork": "\"git\" | \"password\" | \"secret\" | \"token\" | \"api_key\" | \"aws\"",
+      "description": "Git repositories with exposed credentials"
+    },
+    {
+      "dork": "\".git\" | \"config\" | \"/HEAD\" | \"/index\" | \"/logs\" | \"/objects\" | \"/refs\"",
+      "description": "Exposed .git directories and internals"
+    },
+    {
+      "dork": "\".gitignore\" | \".gitattributes\"",
+      "description": "Git metadata files"
+    },
+    {
+      "dork": "\"git clone\" | \"git push\" | \"git pull\" | \"git commit\" | \"git add\" | \"git status\" | \"git log\" | \"git branch\" | \"git checkout\" | \"git merge\" | \"git rebase\" | \"git stash\" | \"git tag\" | \"git remote\" | \"git fetch\" | \"git reset\" | \"git revert\" | \"git cherry-pick\" | \"git diff\" | \"git show\" | \"git blame\" | \"git bisect\" | \"git grep\" | \"git archive\" | \"git submodule\" | \"git worktree\" | \"git flow\" | \"git lfs\" | \"git annex\"",
+      "description": "Git command exposures in logs/docs"
+    },
+    {
+      "dork": "\"git svn\" | \"git cvs\" | \"git hg\" | \"git p4\" | \"git tfs\" | \"git darcs\" | \"git bzr\" | \"git fossil\" | \"git monotone\" | \"git veracity\" | \"git accurev\" | \"git clearcase\" | \"git dimensions\" | \"git integrity\" | \"git mks\" | \"git pvcs\" | \"git rcs\" | \"git sccs\" | \"git source\" | \"git vault\" | \"git visual\" | \"git team\" | \"git collaborative\" | \"git distributed\" | \"git version\" | \"git control\"",
+      "description": "Git interoperability and legacy VCS commands"
+    }
+  ],
+  "Configuration Files": [
+    {
+      "dork": "filetype:conf | server | apache | nginx | lighttpd | iis | tomcat | jetty | resin | glassfish | weblogic | websphere",
+      "description": "Web/application server configuration files"
+    },
+    {
+      "dork": "filetype:cfg | database | mysql | postgresql | oracle | sqlserver | mongodb | redis | memcached | elasticsearch",
+      "description": "Database and cache configuration files"
+    },
+    {
+      "dork": "filetype:ini | config | php | windows | application | system",
+      "description": "INI-style configuration files"
+    },
+    {
+      "dork": "filetype:properties | db | java | spring | maven | gradle",
+      "description": "Java properties configuration files"
+    },
+    {
+      "dork": "filetype:yml | database | server | application | docker | kubernetes | secret | config | settings | values",
+      "description": "YAML configuration and secrets"
+    },
+    {
+      "dork": "filetype:yaml | secret | config | settings | values",
+      "description": "YAML alternative extension configs"
+    },
+    {
+      "dork": "filetype:xml | config | web | application | server | database",
+      "description": "XML configuration files"
+    },
+    {
+      "dork": "filetype:json | config | settings | configuration | app | server",
+      "description": "JSON configuration files"
+    },
+    {
+      "dork": "filetype:toml | cargo | pyproject | config",
+      "description": "TOML configuration files"
+    },
+    {
+      "dork": "filetype:txt | config | settings | configuration | env | secret",
+      "description": "Plain text configuration and secrets"
+    }
+  ],
+  "Login Pages": [
+    {
+      "dork": "intitle:\"Login\" | \"Sign in\" | \"Sign In\" | \"Log in\" | \"Log In\" | \"Authentication\" | \"Authenticate\" | \"Please login\" | \"Please sign in\" | \"Password\" | \"Access denied\" | \"Access Denied\" | \"Restricted area\" | \"Restricted Area\"",
+      "description": "Generic authentication and access control pages"
+    },
+    {
+      "dork": "intitle:\"Member login\" | \"User login\" | \"Admin login\" | \"Customer login\" | \"Client login\" | \"Employee login\" | \"Staff login\" | \"Partner login\" | \"Vendor login\" | \"Supplier login\" | \"Distributor login\" | \"Reseller login\" | \"Affiliate login\" | \"Agent login\" | \"Broker login\" | \"Dealer login\" | \"Merchant login\" | \"Retailer login\" | \"Wholesaler login\" | \"Manufacturer login\" | \"Producer login\"",
+      "description": "Role-based login pages (business roles)"
+    },
+    {
+      "dork": "intitle:\"Developer login\" | \"Programmer login\" | \"Engineer login\" | \"Designer login\" | \"Architect login\" | \"Consultant login\" | \"Contractor login\" | \"Freelancer login\" | \"Gig worker login\" | \"Independent contractor login\" | \"Self-employed login\" | \"Entrepreneur login\" | \"Startup login\" | \"Small business login\" | \"Medium business login\" | \"Large business login\" | \"Enterprise login\" | \"Corporate login\" | \"Company login\" | \"Organization login\" | \"Institution login\" | \"Association login\" | \"Foundation login\" | \"Nonprofit login\" | \"Charity login\" | \"NGO login\"",
+      "description": "Professional/organizational login pages"
+    },
+    {
+      "dork": "intitle:\"Government login\" | \"Public sector login\" | \"Private sector login\" | \"Academic login\" | \"Educational login\" | \"School login\" | \"College login\" | \"University login\"",
+      "description": "Sector-specific institutional login pages"
+    },
+    {
+      "dork": "intitle:\"Login\" inurl:\"/login\"",
+      "description": "Login pages with /login path"
+    }
+  ],
+  "Development Files": [
+    {
+      "dork": "filetype:java | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "Java source files with exposed credentials"
+    },
+    {
+      "dork": "filetype:py | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "Python source files with exposed credentials"
+    },
+    {
+      "dork": "filetype:php | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "PHP source files with exposed credentials"
+    },
+    {
+      "dork": "filetype:js | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "JavaScript files with exposed credentials"
+    },
+    {
+      "dork": "filetype:rb | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "Ruby source files with exposed credentials"
+    },
+    {
+      "dork": "filetype:pl | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "Perl source files with exposed credentials"
+    },
+    {
+      "dork": "filetype:c | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "C source files with exposed credentials"
+    },
+    {
+      "dork": "filetype:cpp | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "C++ source files with exposed credentials"
+    },
+    {
+      "dork": "filetype:cs | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "C# source files with exposed credentials"
+    },
+    {
+      "dork": "filetype:go | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "Go source files with exposed credentials"
+    },
+    {
+      "dork": "filetype:rs | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "Rust source files with exposed credentials"
+    },
+    {
+      "dork": "filetype:swift | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "Swift source files with exposed credentials"
+    },
+    {
+      "dork": "filetype:kt | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "Kotlin source files with exposed credentials"
+    },
+    {
+      "dork": "filetype:scala | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "Scala source files with exposed credentials"
+    },
+    {
+      "dork": "filetype:dart | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "Dart source files with exposed credentials"
+    },
+    {
+      "dork": "filetype:ts | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "TypeScript files with exposed credentials"
+    },
+    {
+      "dork": "filetype:jsx | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "JSX files with exposed credentials"
+    },
+    {
+      "dork": "filetype:tsx | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "TSX files with exposed credentials"
+    },
+    {
+      "dork": "filetype:vue | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "Vue.js files with exposed credentials"
+    },
+    {
+      "dork": "filetype:svelte | intext:\"password\" | \"secret\" | \"token\" | \"apikey\" | \"aws\"",
+      "description": "Svelte files with exposed credentials"
+    }
+  ],
+  "Private Keys & Certs": [
+    {
+      "dork": "\"BEGIN PRIVATE KEY\" | \"BEGIN RSA PRIVATE KEY\" | \"BEGIN DSA PRIVATE KEY\" | \"BEGIN EC PRIVATE KEY\" | \"BEGIN OPENSSH PRIVATE KEY\" | \"BEGIN SSH PRIVATE KEY\"",
+      "description": "PEM-encoded private key blocks"
+    },
+    {
+      "dork": "filetype:pem | \"PRIVATE KEY\"",
+      "description": "PEM private key files"
+    },
+    {
+      "dork": "filetype:key | \"PRIVATE\"",
+      "description": "Generic private key files"
+    },
+    {
+      "dork": "filetype:ppk | \"PuTTY\"",
+      "description": "PuTTY private key files"
+    },
+    {
+      "dork": "\"BEGIN CERTIFICATE\" | filetype:crt | filetype:cer | filetype:pfx | filetype:p12 | filetype:p7b | filetype:p7c | filetype:spc | filetype:der",
+      "description": "SSL/TLS certificates in various formats"
+    },
+    {
+      "dork": "filetype:jks | \"keystore\" | filetype:bks",
+      "description": "Java/Bouncy Castle keystores"
+    },
+    {
+      "dork": "filetype:crl | \"REVOCATION\" | filetype:csr | \"REQUEST\"",
+      "description": "Certificate revocation lists and signing requests"
+    },
+    {
+      "dork": "\"ssh-rsa\" \"AAAAB3\" | \"ssh-dss\" \"AAAAB3\" | \"ssh-ed25519\" | \"ecdsa-sha2\" | filetype:pub \"ssh\"",
+      "description": "SSH public keys and fingerprints"
+    },
+    {
+      "dork": "\"id_rsa\" | \"id_dsa\" | \"id_ecdsa\" | \"id_ed25519\" filetype:txt",
+      "description": "SSH key filename exposures"
+    },
+    {
+      "dork": "\"CA Bundle\" | \"Intermediate Certificate\" | \"Root Certificate\" | \"Certificate Chain\" | \"SSL Certificate\" | \"TLS Certificate\" | \"Code Signing Certificate\" | \"Client Certificate\" | \"Server Certificate\" | \"Wildcard Certificate\" | \"SAN Certificate\" | \"EV Certificate\" | \"OV Certificate\" | \"DV Certificate\" | \"Self-signed Certificate\" | \"Let's Encrypt\"",
+      "description": "Certificate types and authorities"
+    },
+    {
+      "dork": "\"OpenSSL\" | \"GnuTLS\" | \"Keychain\" filetype:keychain | \"KWallet\" filetype:kdbx",
+      "description": "Key management tools and exports"
+    },
+    {
+      "dork": "filetype:gpg | filetype:asc | \"PGP PRIVATE KEY\" | \"GPG PRIVATE KEY\"",
+      "description": "PGP/GPG private keys"
+    },
+    {
+      "dork": "\"SecurID\" filetype:tok | \"YubiKey\" filetype:yk | \"TOTP\" filetype:db | \"Google Authenticator\" filetype:db | \"Authy\" filetype:db",
+      "description": "2FA token and authenticator backups"
+    },
+    {
+      "dork": "\"Bitwarden\" filetype:json | \"LastPass\" filetype:csv | \"1Password\" filetype:pif | \"KeePass\" filetype:kdbx | \"Dashlane\" filetype:json | \"Enpass\" filetype:enpass | \"RoboForm\" filetype:rfb | \"NordPass\" filetype:json",
+      "description": "Password manager export/database files"
+    }
+  ],
+  "Government & Education": [
+    {
+      "dork": "site:*.gov | site:*.gov.* | site:*.mil | site:*.edu | site:*.ac.* | site:*.sch.* | site:*.k12.* | site:*.school.* | site:*.university | site:*.college | site:*.institute",
+      "description": "Government and educational domain patterns"
+    },
+    {
+      "dork": "\"department of\" | \"ministry of\" | \"agency\" | \"federal\" | \"state\" | \"county\" | \"city of\" | \"municipal\" site:gov",
+      "description": "Government organizational units"
+    },
+    {
+      "dork": "\"public works\" | \"health department\" | \"police department\" | \"fire department\" | \"tax assessor\" | \"clerk of court\" | \"voter registration\" | \"election commission\" site:gov",
+      "description": "Local government services and departments"
+    },
+    {
+      "dork": "\"board of education\" | \"school district\" | \"academic calendar\" | \"course catalog\" | \"faculty directory\" | \"staff directory\" | \"student handbook\" | \"research paper\" | \"thesis\" | \"dissertation\" | \"academic journal\" | \"conference proceedings\" site:edu",
+      "description": "Educational institution resources"
+    },
+    {
+      "dork": "\"grant proposal\" | \"rfp\" | \"bid\" | \"contract\" | \"procurement\" | \"budget\" | \"annual report\" | \"audit report\" | \"financial statement\" | \"policy manual\" | \"procedure manual\" site:gov",
+      "description": "Government administrative documents"
+    },
+    {
+      "dork": "\"security policy\" | \"emergency plan\" | \"disaster recovery\" | \"continuity of operations\" | \"incident response\" | \"vulnerability assessment\" | \"risk assessment\" | \"penetration test\" | \"security audit\" | \"compliance report\" | \"inspector general\" | \"whistleblower\" site:gov",
+      "description": "Government security and compliance documents"
+    },
+    {
+      "dork": "\"foia\" | \"freedom of information\" | \"public records\" | \"court records\" | \"property records\" | \"marriage records\" | \"birth records\" | \"death records\" | \"criminal records\" | \"arrest records\" | \"incident reports\" | \"911 calls\" | \"police reports\" | \"fire reports\" | \"emergency services\" | \"public safety\" site:gov",
+      "description": "Public records and law enforcement data"
+    },
+    {
+      "dork": "\"homeland security\" | \"cybersecurity\" | \"information security\" | \"data breach\" | \"privacy impact\" | \"system security plan\" | \"authorization to operate\" site:gov",
+      "description": "Government cybersecurity and privacy documents"
+    }
+  ],
+
+  "Miscellaneous Sensitive": [
+    {
+      "dork": "\"confidential\" | \"proprietary\" | \"internal use only\" | \"not for distribution\" | \"company confidential\" | \"trade secret\" | \"intellectual property\" | \"nda\" | \"non-disclosure\" | \"due diligence\" | \"competitive analysis\"",
+      "description": "Confidentiality markers and legal restrictions"
+    },
+    {
+      "dork": "filetype:pdf | \"confidential\" | \"nda\" | \"human resources\" | \"blueprint\" | \"schematic\" | \"technical drawing\" | \"engineering drawing\" | \"manufacturing drawing\" | \"assembly drawing\" | \"tax return\"",
+      "description": "Sensitive PDF documents"
+    },
+    {
+      "dork": "filetype:doc | \"proprietary\" | \"non-disclosure\" | \"contract agreement\" | \"service agreement\" | \"license agreement\" | \"employment contract\" | \"business plan\" | \"strategic plan\" | \"marketing plan\"",
+      "description": "Sensitive Word documents"
+    },
+    {
+      "dork": "filetype:xls | filetype:xlsx | \"payroll\" | \"contact list\" | \"financial projection\" | \"sales forecast\" | \"balance sheet\" | \"income statement\" | \"cash flow\" | \"budget\"",
+      "description": "Sensitive spreadsheet data"
+    },
+    {
+      "dork": "\"salary information\" | \"employee records\" | \"performance review\" | \"hr documents\" | \"organizational chart\" | \"employee database\" | \"staff directory\" | \"faculty directory\"",
+      "description": "HR and personnel records"
+    },
+    {
+      "dork": "\"customer list\" | \"supplier list\" | \"vendor list\" | \"partner list\" | \"distribution list\" | \"mailing list\" | \"email list\" | \"newsletter subscribers\" | \"user database\" | \"member database\" | \"client database\" | \"patient database\" | \"student database\" | \"donor database\" | \"volunteer database\"",
+      "description": "Contact and relationship databases"
+    },
+    {
+      "dork": "\"network diagram\" | \"system architecture\" | \"infrastructure diagram\" | \"data flow diagram\" | \"process flow\" | \"workflow diagram\" | \"application diagram\" | \"security architecture\" | \"network topology\" | \"rack diagram\" | \"cabling diagram\" | \"electrical diagram\" | \"plumbing diagram\"",
+      "description": "Infrastructure and architecture diagrams"
+    },
+    {
+      "dork": "\"floor plan\" | \"building layout\" | \"facility map\" | \"site plan\" | \"property map\" | \"survey map\"",
+      "description": "Physical facility and property maps"
+    },
+    {
+      "dork": "\"circuit diagram\" | \"pcb layout\" | \"source code\" proprietary | \"algorithm\" confidential | \"formula\" secret | \"recipe\" proprietary | \"process\" confidential | \"methodology\" restricted",
+      "description": "Proprietary technical designs and IP"
+    },
+    {
+      "dork": "\"board meeting\" minutes | \"shareholder report\" | \"merger acquisition\" | \"investor presentation\" | \"market research\"",
+      "description": "Corporate governance and strategic documents"
+    }
+  ],
+  "Mobile & Apps": [
+    {
+      "dork": "filetype:apk | \"app-release.apk\" | \"app-debug.apk\"",
+      "description": "Android APK files"
+    },
+    {
+      "dork": "filetype:ipa | filetype:aab | \"Android App Bundle\"",
+      "description": "iOS and Android App Bundle files"
+    },
+    {
+      "dork": "\"build.gradle\" | \"AndroidManifest.xml\" | \"strings.xml\" | \"google-services.json\" | \"GoogleService-Info.plist\" | \"Info.plist\" | \"config.xml\" | \"capacitor.config.json\" | \"react-native.config.js\" | \"expo.json\" | \"pubspec.yaml\"",
+      "description": "Mobile app configuration files"
+    },
+    {
+      "dork": "\"firebase\" | \"google-services.json\" | \"GoogleService-Info.plist\" filetype:json | \"fcm\" config",
+      "description": "Firebase and push notification configs"
+    },
+    {
+      "dork": "\"apns\" certificate | \"deep link\" scheme | \"universal link\" | \"app link\" android | \"intent filter\" | \"url scheme\" ios",
+      "description": "Mobile linking and notification configurations"
+    },
+    {
+      "dork": "\"in-app purchase\" config | \"subscription\" mobile | \"ad network\" mobile | \"admob\" config | \"facebook audience\" | \"unity ads\" | \"ironsource\" | \"applovin\" | \"chartboost\" | \"vungle\" | \"mopub\" | \"mediation\" config",
+      "description": "Monetization and ad SDK configurations"
+    },
+    {
+      "dork": "\"podfile\" | \"cartfile\" | \"buildozer.spec\" | \"p4a\" recipe | \"package.json\" mobile",
+      "description": "Mobile dependency and build files"
+    },
+    {
+      "dork": "\"metro.config.js\" | \"babel.config.js\" | \"webpack.config.js\" | \"rollup.config.js\" | \"vite.config.js\" mobile",
+      "description": "Mobile bundler and build tool configs"
+    },
+    {
+      "dork": "\"eslint\" mobile | \"prettier\" mobile | \"typescript\" mobile | \"jest\" mobile | \"detox\" config | \"appium\" config | \"selenium\" mobile | \"cypress\" mobile | \"test suite\" mobile | \"unit test\" | \"integration test\" | \"ui test\" | \"performance test\"",
+      "description": "Mobile development tooling and testing configs"
+    },
+    {
+      "dork": "\"flutter\" | \"react native\" | \"ionic\" | \"cordova\" | \"capacitor\" | \"xamarin\" | \"nativescript\" | \"expo\" | \"phonegap\" | \"framework7\" | \"onsen ui\" | \"quasar\" | \"weex\" | \"kivy\" | \"corona\" | \"unity\" | \"unreal engine\"",
+      "description": "Mobile framework and engine identifiers"
+    }
+  ],
+  "Finance & E-Commerce": [
+    {
+      "dork": "\"stripe\" | \"paypal\" | \"square\" | \"braintree\" | \"authorize.net\" | \"worldpay\" | \"adyen\" | \"checkout.com\" | \"razorpay\" | \"2checkout\" | \"payu\" | \"paytm\" | \"alipay\" | \"wechat pay\" | \"apple pay\" | \"google pay\" | \"amazon pay\" | \"payment gateway\" | \"payment processor\" | \"merchant account\" | \"merchant id\" | \"terminal id\" | \"pos\" configuration",
+      "description": "Payment processors and gateway configurations"
+    },
+    {
+      "dork": "\"woocommerce\" | \"magento\" | \"shopify\" | \"prestashop\" | \"opencart\" | \"bigcommerce\" | \"volusion\" | \"squarespace\" ecommerce | \"wix\" ecommerce | \"weebly\" ecommerce | \"oscommerce\" | \"zencart\" | \"x-cart\" | \"cs-cart\" | \"virtuemart\" | \"drupal commerce\" | \"spree commerce\" | \"solidus\" | \"saleor\" | \"sylius\" | \"nopcommerce\" | \"orocommerce\" | \"demandware\" | \"hybris\" | \"ibm websphere\" commerce | \"oracle commerce\" | \"episerver\" commerce | \"sitecore\" commerce | \"kentico\" commerce | \"umbraco\" commerce",
+      "description": "E-commerce platform configurations"
+    },
+    {
+      "dork": "\"quickbooks\" | \"xero\" | \"freshbooks\" | \"sage\" | \"myob\" | \"wave\" accounting | \"zipbooks\" | \"kashflow\" | \"freeagent\" | \"clearbooks\" | \"pandle\" | \"gnucash\" | \"moneydance\" | \"quicken\" | \"mint\" | \"personal capital\" | \"ynab\" | \"everydollar\" | \"netsuite\" | \"zoho\" commerce | \"brightpearl\" | \"tradegecko\" | \"cin7\"",
+      "description": "Accounting and financial management software"
+    },
+    {
+      "dork": "\"invoice\" template | \"receipt\" database | \"expense report\" | \"purchase order\" | \"sales order\" | \"quote\" template | \"pro forma\" invoice | \"credit note\" | \"debit note\" | \"statement\" account",
+      "description": "Financial transaction documents"
+    },
+    {
+      "dork": "\"financial statement\" | \"balance sheet\" | \"income statement\" | \"cash flow\" statement | \"tax return\" | \"w-2\" form | \"1099\" form",
+      "description": "Official financial and tax documents"
+    }
+  ],
+  "Subdomain Enumeration": [
+    {
+      "dork": "site:*.* | site:*.example.com | -site:www.example.com site:example.com",
+      "description": "Wildcard and exclusion-based subdomain discovery"
+    },
+    {
+      "dork": "site:*.gov.* | site:*.mil.* | site:*.edu.* | site:*.ac.* | site:*.sch.* | site:*.k12.* | site:*.school.* | site:*.univ.* | site:*.college.* | site:*.institute.* | site:*.research.* | site:*.lab.*",
+      "description": "Government, military, and educational subdomains"
+    },
+    {
+      "dork": "site:*.com.* | site:*.co.* | site:*.net.* | site:*.org.* | site:*.io.* | site:*.ai.* | site:*.app.* | site:*.dev.* | site:*.cloud.*",
+      "description": "Commercial and modern TLD subdomains"
+    },
+    {
+      "dork": "site:*.hospital.* | site:*.clinic.* | site:*.medical.* | site:*.health.* | site:*.pharmacy.* | site:*.dental.* | site:*.veterinary.*",
+      "description": "Healthcare and medical subdomains"
+    },
+    {
+      "dork": "site:*.law.* | site:*.legal.* | site:*.accounting.* | site:*.finance.* | site:*.bank.* | site:*.insurance.* | site:*.realestate.* | site:*.property.* | site:*.construction.* | site:*.engineering.* | site:*.architecture.*",
+      "description": "Professional services subdomains"
+    },
+    {
+      "dork": "site:*.design.* | site:*.art.* | site:*.music.* | site:*.theater.* | site:*.film.* | site:*.tv.* | site:*.radio.* | site:*.news.* | site:*.media.* | site:*.publishing.* | site:*.journal.* | site:*.magazine.* | site:*.newspaper.* | site:*.blog.*",
+      "description": "Creative and media subdomains"
+    },
+    {
+      "dork": "site:*.forum.* | site:*.community.* | site:*.social.* | site:*.network.* | site:*.portal.* | site:*.gateway.* | site:*.hub.* | site:*.center.* | site:*.central.* | site:*.headquarters.* | site:*.hq.* | site:*.office.* | site:*.branch.* | site:*.regional.* | site:*.division.* | site:*.department.* | site:*.unit.* | site:*.team.* | site:*.group.*",
+      "description": "Organizational structure subdomains"
+    },
+    {
+      "dork": "site:*.project.* | site:*.initiative.* | site:*.program.* | site:*.campaign.* | site:*.event.* | site:*.conference.* | site:*.meeting.* | site:*.workshop.* | site:*.seminar.* | site:*.training.* | site:*.education.* | site:*.learning.* | site:*.course.* | site:*.class.* | site:*.lecture.* | site:*.tutorial.* | site:*.guide.* | site:*.manual.* | site:*.documentation.* | site:*.help.* | site:*.support.* | site:*.faq.* | site:*.knowledgebase.* | site:*.wiki.*",
+      "description": "Project, learning, and support subdomains"
+    }
+  ],
+
+  "File Type Specific": [
+    {
+      "dork": "filetype:pdf | \"confidential\" | \"internal\" | \"restricted\" | \"password\" | \"secret\" | \"api_key\" | \"token\"",
+      "description": "Sensitive PDF documents with credentials and markers"
+    },
+    {
+      "dork": "filetype:doc | filetype:docx | \"internal\" | \"restricted\" | \"password\" | \"secret\" | \"confidential\" | \"presentation\" | \"strategy\"",
+      "description": "Word documents and presentations with sensitive content"
+    },
+    {
+      "dork": "filetype:xls | filetype:xlsx | \"password\" | \"secret\" | \"username,password\" | \"email,password\" | \"user,pass\" | \"balance sheet\" | \"income statement\" | \"cash flow\"",
+      "description": "Excel spreadsheets with credentials and financial data"
+    },
+    {
+      "dork": "filetype:csv | \"username,password\" | \"email,password\" | \"user,pass\" | \"contact list\" | \"customer list\" | \"inventory\"",
+      "description": "CSV credential dumps and structured data exports"
+    },
+    {
+      "dork": "filetype:txt | \"api_key\" | \"password=\" | \"secret\" | \"token\" | \"aws\" | \"PRIVATE KEY\" | \"BEGIN RSA\" | \"ssh-rsa\"",
+      "description": "Plain text files with credentials, keys, and secrets"
+    },
+    {
+      "dork": "filetype:json | \"apikey\" | \"secret\" | \"token\" | \"password\" | \"aws\" | \"firebase\" | \"config\" | \"settings\"",
+      "description": "JSON configuration files with exposed credentials"
+    },
+    {
+      "dork": "filetype:xml | \"password\" | \"connectionString\" | \"appSettings\" | \"web.config\" | \"database\" | \"credentials\"",
+      "description": "XML configuration files with connection strings and secrets"
+    },
+    {
+      "dork": "filetype:yaml | filetype:yml | \"secret:\" | \"password:\" | \"token:\" | \"apikey:\" | \"database:\" | \"aws:\"",
+      "description": "YAML configuration files with secrets and credentials"
+    },
+    {
+      "dork": "filetype:ini | \"password=\" | \"[database]\" | \"host=\" | \"user=\" | \"db.password\" | \"secret.key\" | \"api.key\"",
+      "description": "INI configuration files with database and API credentials"
+    },
+    {
+      "dork": "filetype:properties | \"db.password\" | \"secret.key\" | \"api.key\" | \"jdbc\" | \"database\" | \"password\"",
+      "description": "Java properties files with credentials"
+    },
+    {
+      "dork": "filetype:env | \"DB_PASSWORD\" | \"SECRET_KEY\" | \"API_KEY\" | \"AWS_\" | \"DATABASE_URL\" | \"password\" | \"token\"",
+      "description": "Environment files with secrets and configuration"
+    },
+    {
+      "dork": "filetype:sql | \"CREATE TABLE\" | \"INSERT INTO\" | \"-- Dump of database\" | \"password\" | \"VALUES (\" | \"DROP TABLE\"",
+      "description": "SQL dumps, schemas, and credential exposures"
+    },
+    {
+      "dork": "filetype:log | \"GET /\" | \"POST /\" | \"password\" | \"error\" | \"exception\" | \"stack trace\" | \"authentication failed\"",
+      "description": "Log files with credentials, errors, and request data"
+    },
+    {
+      "dork": "filetype:pem | \"PRIVATE KEY\" | \"CERTIFICATE\" | \"RSA PRIVATE KEY\" | \"BEGIN PRIVATE KEY\" | \"BEGIN CERTIFICATE\"",
+      "description": "PEM-encoded certificates and private keys"
+    },
+    {
+      "dork": "filetype:key | filetype:ppk | \"PRIVATE\" | \"PuTTY\" | \"ssh\" | \"BEGIN RSA\" | \"OPENSSH PRIVATE KEY\"",
+      "description": "SSH/RSA private key files in various formats"
+    },
+    {
+      "dork": "filetype:crt | filetype:cer | filetype:pfx | filetype:p12 | \"CERTIFICATE\" | \"PKCS\" | \"keystore\" | filetype:jks",
+      "description": "SSL/TLS certificates and Java keystores"
+    },
+    {
+      "dork": "filetype:zip | filetype:rar | filetype:7z | filetype:tar.gz | filetype:tgz | \"password\" | \"backup\" | \"database\" | \"config\" | \"dump\"",
+      "description": "Archive files containing backups and sensitive data"
+    },
+    {
+      "dork": "filetype:bak | filetype:old | \"database\" | \"config\" | \"password\" | \"backup\" | \"dump\"",
+      "description": "Backup and old files with exposed configurations"
+    },
+    {
+      "dork": "filetype:tmp | filetype:temp | filetype:swp | filetype:swo | filetype:cache | \"data\" | \"log\" | \"vim\" | \"password\"",
+      "description": "Temporary files and editor swap files with sensitive content"
+    },
+    {
+      "dork": "filetype:dump | filetype:core | \"memory\" | \"crash\" | \"segmentation fault\" | \"core dump\"",
+      "description": "Memory/core dumps potentially containing secrets"
+    },
+    {
+      "dork": "filetype:iso | filetype:img | filetype:vmdk | filetype:vhd | filetype:vhdx | filetype:ova | filetype:ovf | filetype:qcow2 | filetype:raw | filetype:dd | \"install\" | \"disk\" | \"virtual\" | \"image\"",
+      "description": "Disk images and virtual machine files"
+    }
+  ],
+  "Source Code": [
+    {
+      "dork": "\"source code\" | proprietary | confidential | internal | restricted | \"trade secret\" | \"intellectual property\" | copyright | license | agreement | contract | nda | \"non-disclosure\"",
+      "description": "Protected source code with legal/IP markers"
+    },
+    {
+      "dork": "\"source code\" | algorithm | software | technology | solution | system | application | platform | framework | library | module | component | plugin | extension | addon | widget | tool | utility | script | macro",
+      "description": "Source code for proprietary software components"
+    },
+    {
+      "dork": "\"source code\" | function | class | method | routine | procedure | process | workflow | pipeline | automation | integration | interface | api | sdk | driver | firmware | bios | uefi | bootloader | kernel | os",
+      "description": "Source code for low-level systems and integrations"
+    },
+    {
+      "dork": "\"source code\" | middleware | backend | frontend | fullstack | mobile | web | desktop | cloud | server | client | embedded | iot | robotics",
+      "description": "Source code for application architectures and platforms"
+    },
+    {
+      "dork": "\"source code\" | ai | ml | dl | \"machine learning\" | \"deep learning\" | nlp | \"computer vision\" | blockchain | crypto | cryptography | security | antivirus | firewall | ids | ips | siem | soc | mdr | edr | xdr",
+      "description": "Source code for security, AI/ML, and emerging tech"
+    },
+    {
+      "dork": "\"source code\" | threat | vulnerability | penetration | forensic | incident | compliance | audit | governance | risk | privacy | data | database | storage | network | telecom",
+      "description": "Source code for security operations and infrastructure"
+    }
+  ],
+  "Paste & Leak Sites": [
+    {
+      "dork": "site:pastebin.com | \"password\" | \"api_key\" | \"secret\" | \"token\" | \"aws\" | \"database\" | \"config\" | \"env\" | \".env\" | \"ssh\" | \"private key\"",
+      "description": "Credentials and secrets leaked on Pastebin"
+    },
+    {
+      "dork": "site:ghostbin.com | site:justpaste.it | site:paste2.org | site:paste.org | site:codepad.org | site:slexy.org | \"password\" | \"api_key\" | \"secret\" | \"token\"",
+      "description": "Credentials leaked on alternative paste sites (Ghostbin, JustPaste, etc.)"
+    },
+    {
+      "dork": "site:dpaste.org | site:dpaste.com | site:paste.debian.net | site:paste.fedoraproject.org | site:paste.ubuntu.com | site:paste.openstack.org | \"password\" | \"api_key\" | \"secret\" | \"token\"",
+      "description": "Credentials leaked on Linux/open-source paste services"
+    },
+    {
+      "dork": "site:hastebin.com | site:rentry.co | site:controlc.com | site:paste.ofcode.org | site:paste.pl | site:paste.frubar.net | \"password\" | \"api_key\" | \"secret\" | \"token\"",
+      "description": "Credentials leaked on modern paste platforms"
+    },
+    {
+      "dork": "site:zerobin.net | site:privatebin.net | site:cryptobin.co | \"password\" | \"api_key\" | \"secret\" | \"token\"",
+      "description": "Credentials leaked on encrypted/self-destructing paste sites"
+    },
+    {
+      "dork": "site:snipboard.io | site:textsnip.com | site:snipplr.com | site:codebeautify.org | site:carbon.now.sh | site:ray.so | \"password\" | \"api_key\" | \"secret\" | \"token\"",
+      "description": "Credentials leaked on code snippet/design sharing sites"
+    },
+    {
+      "dork": "site:codeshare.io | site:repl.it | site:glot.io | site:ideone.com | site:paiza.io | site:writephp.com | site:writejavascript.com | site:writepython.com | \"password\" | \"api_key\" | \"secret\" | \"token\"",
+      "description": "Credentials leaked on online IDEs and code execution platforms"
+    }
+  ],
+  "API Endpoints": [
+    {
+      "dork": "inurl:/api/ | /api/v[0-9]/ | /rest/ | /ws/ | /graphql | \"index of\" | ext:json | ext:xml | ext:gql | ext:graphql | ext:wsdl",
+      "description": "API endpoints, directory listings, and specification files"
+    },
+    {
+      "dork": "\"swagger\" | \"index.html\" | \"openapi\" | \"3.0\" | \"API Documentation\" | inurl:/console | /explorer | /playground",
+      "description": "API documentation interfaces (Swagger/OpenAPI) and interactive consoles"
+    },
+    {
+      "dork": "inurl:/api/ | admin | root | superuser | internal | private | test | staging | dev | config | env | settings | health | status | healthcheck | metrics | actuator | logs | debug | backup | dump",
+      "description": "Administrative, internal, and diagnostic API endpoints"
+    },
+    {
+      "dork": "inurl:/api/ | oauth | /oauth/ | /auth/ | user | account | profile | payment | billing | transaction | upload | file/upload | database | sql | query",
+      "description": "Functional API endpoints (auth, user mgmt, payments, uploads, DB access)"
+    },
+    {
+      "dork": "\"api_key\" | \"api_token\" | \"access_token\" | \"X-API-Key\" | \"apikey=\" | \"password=\" | \"mongodb://\" | \"Content-Type: application/json\" | \"HTTP/1.1 200\" | \"Unauthorized\" | \"Authentication required\"",
+      "description": "Exposed tokens/keys in URLs, headers, responses, and error pages"
+    },
+    {
+      "dork": "\"WSDL\" filetype:wsdl | \"SOAPAction\" inurl:/ws/ | \"X-API-Key\" \"HTTP/1.1\"",
+      "description": "SOAP/WSDL services and HTTP traffic exposures"
+    }
+  ],
+
+  "WordPress": [
+    {
+      "dork": "inurl:/wp-json/wp/v2/users/ | /wp-admin/admin-ajax.php | /xmlrpc.php | /wp-content/uploads/",
+      "description": "WordPress API and dynamic endpoints (REST, AJAX, XML-RPC, uploads)"
+    },
+    {
+      "dork": "ext:sql | \"WordPress\" \"wp_users\" | \"wp_posts\" | \"wp_options\"",
+      "description": "Exposed WordPress database dumps with user/content tables"
+    },
+    {
+      "dork": "\"set-cookie: wordpress_logged_in\" | \"wordpress_sec\" | \"wp-settings\" | \"wp-saving\"",
+      "description": "WordPress session and authentication cookie leakage"
+    },
+    {
+      "dork": "\"wp-config.php~\" | \"wp-config.php.bak\" | \"wp-config.php.old\" | \"wp-config.php.save\" | \"wp-config.php.swp\"",
+      "description": "WordPress configuration backup files with DB credentials"
+    },
+    {
+      "dork": "inurl:/wp-content/uploads/ | ext:php | ext:phtml | ext:phar | ext:php5",
+      "description": "Uploaded PHP shells and malicious files in uploads directory"
+    },
+    {
+      "dork": "intitle:\"Index of\" | \"wp-content\" | \"wp-includes\" | \"wp-admin\" | \"wp-config.php\"",
+      "description": "WordPress directory listings exposing sensitive files"
+    },
+    {
+      "dork": "\"wp-login.php\" | \"action=lostpassword\" | \"action=register\" | \"redirect_to\"",
+      "description": "WordPress login and authentication endpoints"
+    },
+    {
+      "dork": "\"generator\" \"WordPress\" | \"X-Powered-By: WordPress\" | \"wp-emoji-release\"",
+      "description": "WordPress version fingerprinting via headers and meta tags"
+    }
+  ],
+  "Joomla": [
+    {
+      "dork": "inurl:index.php?option= | com_fields | com_content | com_users | com_modules | com_plugins | Itemid=",
+      "description": "Joomla component endpoints for SQLi and component discovery"
+    },
+    {
+      "dork": "\"/logs/error.php\" | \"/logs/error_log\" | \"/logs/joomla.log\" | \"Joomla\"",
+      "description": "Exposed Joomla error logs with stack traces and errors"
+    },
+    {
+      "dork": "inurl:/administrator/manifests/ | joomla.xml | joomla.rss | version.php",
+      "description": "Joomla version disclosure via manifest and config files"
+    },
+    {
+      "dork": "intitle:\"Index of\" | \"joomla\" | \"administrator\" | \"components\" | \"modules\" | \"plugins\" | \"templates\"",
+      "description": "Joomla directory listings exposing core files and extensions"
+    },
+    {
+      "dork": "\"X-Content-Encoded-By: Joomla\" | \"generator\" \"Joomla\" | \"joomla\" \"content\"",
+      "description": "Joomla fingerprinting via HTTP headers and meta tags"
+    },
+    {
+      "dork": "inurl:/administrator/ | index.php | login | logout | \"com_login\"",
+      "description": "Joomla admin panel and authentication endpoints"
+    },
+    {
+      "dork": "\"configuration.php~\" | \"configuration.php.bak\" | \"configuration.php.old\"",
+      "description": "Joomla configuration backup files with credentials"
+    }
+  ],
+  "Drupal": [
+    {
+      "dork": "\"/core/CHANGELOG.txt\" | \"/CHANGELOG.txt\" | \"/core/VERSION.txt\" | \"/core/INSTALL.txt\" | \"Drupal\"",
+      "description": "Drupal version disclosure via core documentation files"
+    },
+    {
+      "dork": "inurl:/user/register | /user/login | /user/password | /user/logout | \"Drupal\"",
+      "description": "Drupal user registration and authentication endpoints"
+    },
+    {
+      "dork": "\"X-Generator: Drupal\" | \"generator\" \"Drupal\" | \"drupalSettings\" | \"Drupal.settings\"",
+      "description": "Drupal fingerprinting via HTTP headers and JavaScript variables"
+    },
+    {
+      "dork": "inurl:/sites/default/files/ | ext:php | ext:phtml | ext:phar | ext:php5 | ext:module",
+      "description": "Uploaded PHP shells and malicious modules in Drupal files directory"
+    },
+    {
+      "dork": "intitle:\"Index of\" | \"sites/default\" | \"sites/all\" | \"modules\" | \"themes\" | \"profiles\"",
+      "description": "Drupal directory listings exposing sites structure and extensions"
+    },
+    {
+      "dork": "\"settings.php~\" | \"settings.php.bak\" | \"settings.php.old\" | \"settings.local.php\"",
+      "description": "Drupal settings backup files with database credentials"
+    },
+    {
+      "dork": "inurl:?q=node | ?q=user | ?q=admin | ?q=filter | \"q=\" \"Drupal\"",
+      "description": "Drupal legacy path query parameters for node/user enumeration"
+    },
+    {
+      "dork": "\"drupal.js\" | \"drupal.css\" | \"jquery.js\" \"Drupal\" | \"misc/drupal.js\"",
+      "description": "Drupal static asset fingerprinting for version detection"
+    }
+  ],
+
+  "==========================================================================": [],
+
+  " ": [],
+
+  "===========================================================================": [],
+  "                       Advance Only one line 👇👇": [],
+  "============================================================================": [],
+
+  "Documents & Text": [
+    {
+      "dork": "ext:doc | ext:docx | ext:odt | ext:rtf | ext:sxw | ext:psw | ext:txt | ext:tex | ext:wpd | ext:wps | ext:pages | ext:md | ext:markdown | ext:rst | ext:org | ext:wiki | ext:texi | ext:asciidoc | ext:adoc",
+      "description": "All document and text file types"
+    }
+  ],
+  "Spreadsheets & Data": [
+    {
+      "dork": "ext:xls | ext:xlsx | ext:ods | ext:csv | ext:tsv | ext:numbers | ext:dbf | ext:mdb | ext:accdb | ext:sql | ext:sqlite | ext:db | ext:dmp | ext:backup | ext:bak | ext:dump",
+      "description": "All spreadsheet and data file types"
+    }
+  ],
+  "Presentations": [
+    {
+      "dork": "ext:ppt | ext:pptx | ext:odp | ext:pps | ext:ppsx | ext:key | ext:sxi | ext:shw",
+      "description": "All presentation file types"
+    }
+  ],
+  "PDF & Ebooks": [
+    {
+      "dork": "ext:pdf | ext:epub | ext:mobi | ext:azw | ext:azw3 | ext:djvu | ext:fb2 | ext:lit | ext:prc | ext:pdb | ext:chm | ext:oxps | ext:xps",
+      "description": "All PDF and ebook file types"
+    }
+  ],
+  "Web Files": [
+    {
+      "dork": "ext:html | ext:htm | ext:xhtml | ext:php | ext:php3 | ext:php4 | ext:php5 | ext:php7 | ext:phtml | ext:asp | ext:aspx | ext:jsp | ext:jspx | ext:cfm | ext:do | ext:pl | ext:cgi | ext:py | ext:rb | ext:rhtml | ext:shtml | ext:js | ext:jsx | ext:ts | ext:tsx | ext:vue | ext:svelte",
+      "description": "All web development file types"
+    }
+  ],
+  "Images": [
+    {
+      "dork": "ext:jpg | ext:jpeg | ext:png | ext:gif | ext:bmp | ext:tiff | ext:tif | ext:webp | ext:svg | ext:ico | ext:psd | ext:ai | ext:eps | ext:indd | ext:raw | ext:cr2 | ext:nef | ext:orf | ext:sr2 | ext:arw | ext:dng",
+      "description": "All image file types"
+    }
+  ],
+  "Audio": [
+    {
+      "dork": "ext:mp3 | ext:wav | ext:aac | ext:flac | ext:ogg | ext:oga | ext:m4a | ext:wma | ext:opus | ext:aiff | ext:au | ext:mid | ext:midi | ext:ra | ext:rm | ext:amr",
+      "description": "All audio file types"
+    }
+  ],
+  "Video": [
+    {
+      "dork": "ext:mp4 | ext:avi | ext:mov | ext:wmv | ext:flv | ext:mkv | ext:webm | ext:mpeg | ext:mpg | ext:3gp | ext:m4v | ext:ogv | ext:ts | ext:mts | ext:m2ts | ext:vob | ext:rmvb | ext:asf",
+      "description": "All video file types"
+    }
+  ],
+  "Archives & Compressed": [
+    {
+      "dork": "ext:zip | ext:rar | ext:7z | ext:tar | ext:gz | ext:tgz | ext:bz2 | ext:tbz2 | ext:xz | ext:txz | ext:z | ext:lz | ext:lzma | ext:lzo | ext:ar | ext:cpio | ext:shar | ext:iso | ext:img | ext:dmg | ext:pkg | ext:deb | ext:rpm | ext:msi | ext:exe",
+      "description": "All archive and compressed file types"
+    }
+  ],
+  "Log Files": [
+    {
+      "dork": "ext:log | ext:logs | ext:err | ext:error | ext:warn | ext:debug | ext:audit | ext:access | ext:access_log | ext:error_log | ext:tracking | ext:history | ext:journal | ext:syslog | ext:dmesg | ext:messages | ext:auth | ext:auth.log",
+      "description": "All log file types"
+    }
+  ],
+  "Development & Source Code": [
+    {
+      "dork": "ext:java | ext:class | ext:jar | ext:py | ext:pyc | ext:pyo | ext:pyw | ext:r | ext:cpp | ext:c | ext:h | ext:hpp | ext:cs | ext:vb | ext:vbs | ext:go | ext:rs | ext:swift | ext:kt | ext:kts | ext:scala | ext:clj | ext:cljs | ext:erl | ext:hrl | ext:ex | ext:elm | ext:hs | ext:ml | ext:mli | ext:fs | ext:purs",
+      "description": "All development and source code file types"
+    }
+  ],
+  "Security & Keys": [
+    {
+      "dork": "ext:pem | ext:key | ext:cer | ext:crt | ext:der | ext:p7b | ext:p7c | ext:p12 | ext:pfx | ext:csr | ext:crl | ext:jks | ext:keystore | ext:ppk | ext:pub | ext:gpg | ext:asc | ext:sig | ext:pgp | ext:otr | ext:ovpn | ext:rdp",
+      "description": "All security and key file types"
+    }
+  ],
+  "Database Files": [
+    {
+      "dork": "ext:mdf | ext:ldf | ext:ndf | ext:frm | ext:myd | ext:myi | ext:ibd | ext:sqlite | ext:db | ext:db3 | ext:accdb | ext:mdb | ext:fp7 | ext:nsf | ext:kdb | ext:kdbx | ext:agilekeychain | ext:keychain",
+      "description": "All database file types"
+    }
+  ],
+  "Mobile & App Files": [
+    {
+      "dork": "ext:apk | ext:ipa | ext:aab | ext:appx | ext:appxbundle | ext:msix | ext:msixbundle | ext:deb | ext:rpm | ext:snap | ext:flatpak | ext:appimage | ext:dmg | ext:pkg",
+      "description": "All mobile and app file types"
+    }
+  ],
+  "Game Files": [
+    {
+      "dork": "ext:pak | ext:bsp | ext:vmf | ext:vmt | ext:mdl | ext:vtf | ext:nav | ext:dem | ext:sav | ext:dat | ext:rom | ext:iso | ext:bin | ext:cue | ext:gba | ext:nds | ext:3ds | ext:cia | ext:xci | ext:nsp",
+      "description": "All game file types"
+    }
+  ],
+  "CAD & Design": [
+    {
+      "dork": "ext:dwg | ext:dxf | ext:dwf | ext:stl | ext:obj | ext:fbx | ext:3ds | ext:max | ext:blend | ext:ma | ext:mb | ext:c4d | ext:skp | ext:ipt | ext:iam | ext:prt | ext:asm | ext:drw | ext:sldprt | ext:sldasm | ext:slddrw",
+      "description": "All CAD and design file types"
+    }
+  ],
+  "Scientific & Data": [
+    {
+      "dork": "ext:mat | ext:sav | ext:por | ext:sas7bdat | ext:sas7bcat | ext:xpt | ext:dta | ext:rdata | ext:rda | ext:h5 | ext:hdf5 | ext:hdf | ext:nc | ext:netcdf | ext:cdf | ext:fits | ext:mrc | ext:rec | ext:map | ext:img | ext:nii | ext:nii.gz",
+      "description": "All scientific and data file types"
+    }
+  ],
+  "System & Executable": [
+    {
+      "dork": "ext:exe | ext:msi | ext:bat | ext:cmd | ext:sh | ext:bash | ext:zsh | ext:fish | ext:ps1 | ext:psm1 | ext:psd1 | ext:vbs | ext:jar | ext:war | ext:ear | ext:dll | ext:so | ext:dylib | ext:sys | ext:drv | ext:ko | ext:elf | ext:bin | ext:com",
+      "description": "All system and executable file types"
+    }
+  ],
+  "Ebook & Documentation": [
+    {
+      "dork": "ext:epub | ext:mobi | ext:azw | ext:azw3 | ext:pdf | ext:djvu | ext:fb2 | ext:lit | ext:prc | ext:pdb | ext:chm | ext:oxps | ext:xps | ext:cbz | ext:cbr | ext:cbt | ext:cba",
+      "description": "All ebook and documentation file types"
+    }
+  ],
+  "Fonts": [
+    {
+      "dork": "ext:ttf | ext:otf | ext:woff | ext:woff2 | ext:eot | ext:svg | ext:fon | ext:fnt | ext:pfb | ext:pfa",
+      "description": "All font file types"
+    }
+  ],
+  "Virtualization & Disk Images": [
+    {
+      "dork": "ext:vmdk | ext:vhd | ext:vhdx | ext:qcow2 | ext:qcow | ext:vdi | ext:vhdi | ext:raw | ext:img | ext:iso | ext:bin | ext:nrg | ext:mdf | ext:cdi | ext:dmg | ext:toast | ext:cue",
+      "description": "All virtualization and disk image file types"
+    }
+  ],
+  "Backup Files": [
+    {
+      "dork": "ext:bak | ext:backup | ext:old | ext:orig | ext:temp | ext:tmp | ext:swp | ext:swo | ext:swn | ext:pid | ext:lock",
+      "description": "All backup file types"
+    }
+  ],
+  "Mobile Development": [
+    {
+      "dork": "ext:plist | ext:strings | ext:storyboard | ext:xib | ext:nib | ext:entitlements | ext:ipa | ext:apk | ext:aab | ext:keystore | ext:jks",
+      "description": "All mobile development file types"
+    }
+  ],
+  "Web Templates": [
+    {
+      "dork": "ext:twig | ext:mustache | ext:handlebars | ext:hbs | ext:ejs | ext:pug | ext:jade | ext:haml | ext:slim | ext:liquid | ext:njk | ext:nunjucks | ext:eco | ext:ect",
+      "description": "All web template file types"
+    }
+  ],
+  "3D & Graphics": [
+    {
+      "dork": "ext:obj | ext:mtl | ext:fbx | ext:dae | ext:3ds | ext:max | ext:blend | ext:ma | ext:mb | ext:c4d | ext:lwo | ext:lws | ext:lxo | ext:ply | ext:stl | ext:x3d | ext:vrl | ext:wrl",
+      "description": "All 3D and graphics file types"
+    }
+  ],
+  "GIS & Mapping": [
+    {
+      "dork": "ext:shp | ext:shx | ext:dbf | ext:prj | ext:sbn | ext:sbx | ext:fbn | ext:ain | ext:aih | ext:ixs | ext:mxs | ext:atx | ext:shp.xml | ext:kml | ext:kmz | ext:gpx | ext:geojson | ext:topojson | ext:mbtiles",
+      "description": "All GIS and mapping file types"
+    }
+  ],
+  "Blockchain & Crypto": [
+    {
+      "dork": "ext:wallet | ext:json | ext:seed | ext:keystore | ext:UTC | ext:sol | ext:vyper | ext:yul | ext:lll",
+      "description": "All blockchain and crypto file types"
+    }
+  ],
+  "AI/ML Models": [
+    {
+      "dork": "ext:h5 | ext:hdf5 | ext:model | ext:pb | ext:pbtxt | ext:ckpt | ext:pt | ext:pth | ext:onnx | ext:mlmodel | ext:tflite | ext:joblib | ext:pkl | ext:pickle",
+      "description": "All AI/ML model file types"
+    }
+  ],
+
+  "==============================================================================": []
+}

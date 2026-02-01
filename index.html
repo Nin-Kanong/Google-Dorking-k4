@@ -1,0 +1,1661 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Google Dorking Tool K4</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Ubuntu+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="static/style.css" />
+
+    <!-- Your CSS -->
+    <style></style>
+  </head>
+  <body>
+    <!-- Matrix Background -->
+    <canvas id="matrix"></canvas>
+
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="logo">
+          <i class="fas fa-search"></i>
+          <h1>
+            GOOGLE <span class="hack-text">DORKING</span> TOOL
+            <span class="hack-text">K4</span>
+          </h1>
+          <!-- <p class="tagline">Advanced Search operators Intelligence Platform</p> -->
+           <p class="tagline"> Advanced Search Google Dorking & OSINT tools  </p>
+          <p class="tagline">Develop By: Nin Kanong (k4n0ng)</p>
+        </div>
+
+        <div class="terminal-nav">
+          <div class="terminal-tab active" onclick="showTab('search')">
+            <i class="fas fa-search"></i> SEARCH
+          </div>
+          <div class="terminal-tab" onclick="showTab('operators')">
+            <i class="fas fa-code"></i> OPERATORS
+          </div>
+          <div class="terminal-tab" onclick="showTab('disclaimer')">
+            <i class="fas fa-exclamation-triangle"></i> DISCLAIMER
+          </div>
+          <a
+            href="Contact.html"
+            class="terminal-tab"
+            style="text-decoration: none; color: inherit"
+          >
+            <i class="fas fa-id-card"></i> CONTACT
+          </a>
+        </div>
+      </header>
+
+      <!-- Search Tab -->
+      <div id="search-tab" class="tab-content active">
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <div class="terminal-title">
+              <i class="fas fa-terminal"></i> DORK BUILDER
+            </div>
+            <div class="terminal-buttons">
+              <span class="close"></span>
+              <span class="minimize"></span>
+              <span class="maximize"></span>
+            </div>
+          </div>
+
+          <div class="terminal-body">
+            <div class="input-group">
+              <label
+                class="hover-text-reveal"
+                data-tooltip="Enter the target domain or website"
+              >
+                <i class="fas fa-crosshairs"></i> TARGET DOMAIN
+              </label>
+              <div class="input-wrapper">
+                <div class="prefix">site:</div>
+                <input
+                  type="text"
+                  id="target"
+                  placeholder="example.com"
+                  class="glow-on-hover"
+                />
+              </div>
+              <div class="hint">
+                Enter the website you want to search (e.g., example.com, *.edu,
+                *.gov)
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label
+                class="hover-text-reveal"
+                data-tooltip="Select a category of dorks to use"
+              >
+                <i class="fas fa-folder"></i> DORK CATEGORY
+              </label>
+              <select id="category" class="glow-on-hover">
+                <option value="">-- SELECT CATEGORY --</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label
+                class="hover-text-reveal"
+                data-tooltip="Choose a specific dork from the selected category"
+              >
+                <i class="fas fa-code-branch"></i> SPECIFIC DORK
+              </label>
+              <select id="dorks" class="glow-on-hover">
+                <option value="">-- SELECT DORK CATEGORY FIRST --</option>
+              </select>
+            </div>
+
+            <!-- Operator Options (will be populated by JavaScript) -->
+            <div id="operatorOptionsGroup" style="display: none">
+              <div class="operator-options">
+                <div class="operator-explanation">
+                  <p>
+                    <i class="fas fa-info-circle"></i> This dork contains
+                    operators. Customize their values below:
+                  </p>
+                </div>
+                <div id="operatorOptions"></div>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label
+                class="hover-text-reveal"
+                data-tooltip="Preview the complete Google dork query"
+              >
+                <i class="fas fa-eye"></i> DORK PREVIEW
+              </label>
+              <div class="dork-preview glow-on-hover">
+                <code id="dorkPreview">site:example.com inurl:admin</code>
+              </div>
+            </div>
+
+            <div class="button-group">
+              <button id="searchBtn" class="btn-primary btn-enhanced">
+                <i class="fas fa-search"></i> SEARCH GOOGLE
+              </button>
+              <button id="randomBtn" class="btn-secondary btn-enhanced">
+                <i class="fas fa-random"></i> RANDOM DORK
+              </button>
+              <button id="copyBtn" class="btn-secondary btn-enhanced">
+                <i class="fas fa-copy"></i> COPY DORK
+              </button>
+              <button id="clearBtn" class="btn-secondary btn-enhanced">
+                <i class="fas fa-trash"></i> CLEAR ALL
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Dorks Section -->
+        <div class="quick-dorks">
+          <h3 class="text-illuminate">
+            <i class="fas fa-bolt"></i> QUICK DORKS
+          </h3>
+          <div id="quickDorks" class="quick-dork-grid">
+            <!-- Will be populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Operators Tab -->
+      <div id="operators-tab" class="tab-content">
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <div class="terminal-title">
+              <i class="fas fa-terminal"></i> SEARCH OPERATORS REFERENCE
+            </div>
+            <div class="terminal-buttons">
+              <span class="close"></span>
+              <span class="minimize"></span>
+              <span class="maximize"></span>
+            </div>
+          </div>
+
+          <div class="terminal-body">
+            <div class="operators-grid">
+              <div class="operator enhanced-hover">
+                <code
+                  class="hover-text-reveal"
+                  data-tooltip="Search within a specific website"
+                  >site:</code
+                >
+                <span>Domain Search</span>
+              </div>
+              <div class="operator enhanced-hover">
+                <code
+                  class="hover-text-reveal"
+                  data-tooltip="Search for pages with specific words in the title"
+                  >intitle:</code
+                >
+                <span>Title Search</span>
+              </div>
+              <div class="operator enhanced-hover">
+                <code
+                  class="hover-text-reveal"
+                  data-tooltip="Search for pages with specific words in the URL"
+                  >inurl:</code
+                >
+                <span>URL Search</span>
+              </div>
+              <div class="operator enhanced-hover">
+                <code
+                  class="hover-text-reveal"
+                  data-tooltip="Search for specific file types"
+                  >filetype:</code
+                >
+                <span>File Type</span>
+              </div>
+              <div class="operator enhanced-hover">
+                <code
+                  class="hover-text-reveal"
+                  data-tooltip="Exclude pages containing this term"
+                  >-</code
+                >
+                <span>Exclude</span>
+              </div>
+              <div class="operator enhanced-hover">
+                <code
+                  class="hover-text-reveal"
+                  data-tooltip="Exact phrase match"
+                  >""</code
+                >
+                <span>Phrase</span>
+              </div>
+              <div class="operator enhanced-hover">
+                <code
+                  class="hover-text-reveal"
+                  data-tooltip="Logical OR operator"
+                  >OR</code
+                >
+                <span>OR Operator</span>
+              </div>
+              <div class="operator enhanced-hover">
+                <code
+                  class="hover-text-reveal"
+                  data-tooltip="Wildcard for any word"
+                  >*</code
+                >
+                <span>Wildcard</span>
+              </div>
+            </div>
+
+            <h3 class="text-illuminate" style="margin-top: 30px">
+              Advanced Operators
+            </h3>
+            <div class="operators-grid">
+              <div class="operator enhanced-hover">
+                <code
+                  class="hover-text-reveal"
+                  data-tooltip="Search for pages that link to a specific URL"
+                  >link:</code
+                >
+                <span>Link Search</span>
+              </div>
+              <div class="operator enhanced-hover">
+                <code
+                  class="hover-text-reveal"
+                  data-tooltip="Search for pages similar to a specific URL"
+                  >related:</code
+                >
+                <span>Related Sites</span>
+              </div>
+              <div class="operator enhanced-hover">
+                <code
+                  class="hover-text-reveal"
+                  data-tooltip="Show Google's cached version of a page"
+                  >cache:</code
+                >
+                <span>Cached Pages</span>
+              </div>
+              <div class="operator enhanced-hover">
+                <code
+                  class="hover-text-reveal"
+                  data-tooltip="Search within a specific site's info page"
+                  >info:</code
+                >
+                <span>Site Info</span>
+              </div>
+              <div class="operator enhanced-hover">
+                <code
+                  class="hover-text-reveal"
+                  data-tooltip="Search for pages with specific words in anchor text"
+                  >inanchor:</code
+                >
+                <span>Anchor Text</span>
+              </div>
+              <div class="operator enhanced-hover">
+                <code
+                  class="hover-text-reveal"
+                  data-tooltip="Numeric range search"
+                  >..</code
+                >
+                <span>Number Range</span>
+              </div>
+              <div class="operator enhanced-hover">
+                <code
+                  class="hover-text-reveal"
+                  data-tooltip="Proximity search for words near each other"
+                  >AROUND()</code
+                >
+                <span>Proximity</span>
+              </div>
+              <div class="operator enhanced-hover">
+                <code
+                  class="hover-text-reveal"
+                  data-tooltip="Search by file extension"
+                  >ext:</code
+                >
+                <span>File Extension</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disclaimer Tab -->
+      <div id="disclaimer-tab" class="tab-content">
+        <div class="terminal-window">
+          <div class="terminal-header danger">
+            <div class="terminal-title">
+              <i class="fas fa-exclamation-triangle"></i> IMPORTANT DISCLAIMER
+            </div>
+            <div class="terminal-buttons">
+              <span class="close"></span>
+              <span class="minimize"></span>
+              <span class="maximize"></span>
+            </div>
+          </div>
+
+          <div class="terminal-body">
+            <div class="warning-box">
+              <h3>
+                <i class="fas fa-skull-crossbones"></i> WARNING: LEGAL & ETHICAL
+                USE ONLY
+              </h3>
+              <p>
+                This tool is for educational and authorized security testing
+                purposes only.
+              </p>
+            </div>
+
+            <div class="guidelines">
+              <div class="guideline enhanced-hover">
+                <i class="fas fa-check-circle"></i>
+                <span
+                  >Only use on systems you own or have explicit permission to
+                  test</span
+                >
+              </div>
+              <div class="guideline enhanced-hover">
+                <i class="fas fa-check-circle"></i>
+                <span>Follow all applicable laws and regulations</span>
+              </div>
+              <div class="guideline enhanced-hover">
+                <i class="fas fa-check-circle"></i>
+                <span>Respect privacy and data protection rights</span>
+              </div>
+              <div class="guideline enhanced-hover">
+                <i class="fas fa-check-circle"></i>
+                <span>Report discovered vulnerabilities responsibly</span>
+              </div>
+              <div class="guideline enhanced-hover">
+                <i class="fas fa-check-circle"></i>
+                <span>Do not use for unauthorized access or data theft</span>
+              </div>
+            </div>
+
+            <div class="acceptance" align="center">
+              <div class="checkbox">
+                <input type="checkbox" id="acceptDisclaimer" />
+                <label for="acceptDisclaimer" class="hover-text-reveal">
+                  I understand and agree to use this tool only for legal,
+                  ethical, and authorized purposes
+                </label>
+              </div>
+              <button id="acceptBtn" class="btn-primary" disabled>
+                <i class="fas fa-lock"></i> ENABLE TOOL
+              </button>
+            </div>
+
+            <div class="notes">
+              <div class="note enhanced-hover">
+                <i class="fas fa-exclamation-circle"></i>
+                <span
+                  >Unauthorized access to computer systems is illegal in most
+                  jurisdictions</span
+                >
+              </div>
+              <div class="note enhanced-hover">
+                <i class="fas fa-exclamation-circle"></i>
+                <span
+                  >Tool creators are not responsible for misuse of this
+                  software</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Tab -->
+      <!-- <div id="contact-tab" class="tab-content">
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <div class="terminal-title">
+              <i class="fas fa-terminal"></i> CONTACT & SECURITY
+            </div>
+            <div class="terminal-buttons">
+              <span class="close"></span>
+              <span class="minimize"></span>
+              <span class="maximize"></span>
+            </div>
+          </div>
+
+          <div class="terminal-body">
+            <h3 class="text-illuminate">
+              <i class="fas fa-user-secret"></i> SECURE COMMUNICATION
+            </h3>
+
+            <div class="contact-methods">
+              <div class="contact-method enhanced-hover">
+                <div class="contact-icon">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div class="contact-info">
+                  <h4>ENCRYPTED EMAIL</h4>
+                  <code class="hover-text-reveal">security@example.com</code>
+                  <p>Use PGP encryption for sensitive communications</p>
+                </div>
+              </div>
+
+              <div class="contact-method enhanced-hover">
+                <div class="contact-icon">
+                  <i class="fab fa-github"></i>
+                </div>
+                <div class="contact-info">
+                  <h4>SOURCE CODE</h4>
+                  <code class="hover-text-reveal"
+                    >github.com/security-tools</code
+                  >
+                  <p>Open source contributions welcome</p>
+                </div>
+              </div>
+
+              <div class="contact-method enhanced-hover">
+                <div class="contact-icon">
+                  <i class="fas fa-bug"></i>
+                </div>
+                <div class="contact-info">
+                  <h4>SECURITY REPORTS</h4>
+                  <code class="hover-text-reveal">hackerone.com/security</code>
+                  <p>Responsible vulnerability disclosure</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pgp-key">
+              <h3 class="text-illuminate">
+                <i class="fas fa-key"></i> PGP PUBLIC KEY
+              </h3>
+              <pre class="glow-on-hover">
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+[Your PGP Key Here]
+-----END PGP PUBLIC KEY BLOCK-----</pre
+              >
+              <button class="btn-secondary">
+                <i class="fas fa-download"></i> DOWNLOAD PGP KEY
+              </button>
+            </div>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat enhanced-hover">
+          <i class="fas fa-database"></i>
+          <h3>TOTAL DORKS</h3>
+          <span id="totalDorks">Loading...</span>
+        </div>
+        <div class="stat enhanced-hover">
+          <i class="fas fa-folder"></i>
+          <h3>CATEGORIES</h3>
+          <span id="totalCategories">Loading...</span>
+        </div>
+        <div class="stat enhanced-hover">
+          <i class="fas fa-code"></i>
+          <h3>OPERATORS</h3>
+          <span>50+</span>
+        </div>
+        <div class="stat enhanced-hover">
+          <i class="fas fa-history"></i>
+          <h3>UPDATED</h3>
+          <span id="lastUpdated">2024</span>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-content">
+          <div class="footer-logo">
+            <i class="fas fa-search"></i> DORKING K4
+          </div>
+
+          <div class="footer-links">
+            <a href="#" class="hover-text-reveal"
+              ><i class="fas fa-book"></i> Documentation</a
+            >
+            <a href="#" class="hover-text-reveal"
+              ><i class="fas fa-question-circle"></i> FAQ</a
+            >
+            <a href="#" class="hover-text-reveal"
+              ><i class="fas fa-shield-alt"></i> Security</a
+            >
+            <a href="#" class="hover-text-reveal"
+              ><i class="fas fa-code"></i> GitHub</a
+            >
+          </div>
+        </div>
+
+        <div class="footer-disclaimer">
+          <p>
+            <i class="fas fa-exclamation-triangle"></i> For educational and
+            authorized security research only
+          </p>
+          <p>
+            © <span id="currentYear">2024</span> Google Dorking Tool K4 - All
+            rights reserved
+          </p>
+        </div>
+
+        <div id="hackerText" class="hacker-text">
+          <!-- Will be populated by JavaScript -->
+        </div>
+      </footer>
+    </div>
+
+    <!-- Your JavaScript -->
+    <script>
+      // Google Dorking K4 - Main Application
+      class GoogleDorkingTool {
+        constructor() {
+          this.dorks = {};
+          this.categories = [];
+          this.searchHistory = [];
+          this.favorites = [];
+          this.settings = {
+            theme: "dark",
+            fontSize: "medium",
+            proxy: null,
+            rateLimit: 1,
+            notifications: true,
+            autoSave: true,
+          };
+          this.isEnabled = false;
+
+          // Enhanced Operator options database based on your dorks.json
+          this.operatorOptions = {
+            "site:": [
+              { value: "example.com", label: "example.com" },
+              { value: "*.edu", label: "All .edu sites" },
+              { value: "*.gov", label: "All .gov sites" },
+              { value: "*.org", label: "All .org sites" },
+              { value: "*.com", label: "All .com sites" },
+              { value: "*.net", label: "All .net sites" },
+              {
+                value: "country specific",
+                label: "Country TLD (like .in, .uk, .de)",
+              },
+            ],
+            "intitle:": [
+              { value: '"login"', label: '"login" (exact phrase)' },
+              { value: "login", label: "login (anywhere in title)" },
+              { value: "admin", label: "admin" },
+              { value: '"admin panel"', label: '"admin panel"' },
+              { value: "password", label: "password" },
+              { value: '"index of"', label: '"index of"' },
+              { value: "phpMyAdmin", label: "phpMyAdmin" },
+              { value: '"webcamXP"', label: '"webcamXP"' },
+            ],
+            "allintitle:": [
+              { value: '"index of" private', label: '"index of" private' },
+              { value: '"index of" parent', label: '"index of" parent' },
+            ],
+            "inurl:": [
+              { value: "/admin/", label: "/admin/ directory" },
+              { value: "admin", label: "admin in URL" },
+              { value: "login", label: "login in URL" },
+              { value: "phpmyadmin", label: "phpmyadmin" },
+              { value: "config", label: "config" },
+              { value: "wp-admin", label: "wp-admin" },
+              { value: "/view.shtml", label: "/view.shtml (camera feed)" },
+              { value: "/etc/passwd", label: "/etc/passwd" },
+            ],
+            "allinurl:": [
+              { value: "admin login php", label: "admin login php" },
+              { value: "wp-content uploads", label: "wp-content uploads" },
+            ],
+            "intext:": [
+              { value: '"password"', label: '"password"' },
+              { value: "password", label: "password" },
+              { value: '"username"', label: '"username"' },
+              { value: "database", label: "database" },
+              { value: "error", label: "error" },
+              { value: '"SQL syntax"', label: '"SQL syntax"' },
+              { value: '"api_key"', label: '"api_key"' },
+            ],
+            "allintext:": [
+              {
+                value: '"error" "warning" "fatal"',
+                label: '"error" "warning" "fatal"',
+              },
+              {
+                value: '"database" "connection" "failed"',
+                label: '"database" "connection" "failed"',
+              },
+            ],
+            "filetype:": [
+              { value: "pdf", label: "PDF Documents" },
+              { value: "sql", label: "SQL database dumps" },
+              { value: "env", label: "Environment files" },
+              { value: "log", label: "Log files" },
+              { value: "txt", label: "Text files" },
+              { value: "json", label: "JSON files" },
+              { value: "xml", label: "XML files" },
+              { value: "yml", label: "YAML files" },
+              { value: "java", label: "Java source files" },
+              { value: "py", label: "Python files" },
+              { value: "php", label: "PHP files" },
+              { value: "js", label: "JavaScript files" },
+            ],
+            "ext:": [
+              { value: "sql", label: "SQL Files" },
+              { value: "bak", label: "Backup Files" },
+              { value: "old", label: "Old Files" },
+              { value: "tar.gz", label: "Compressed Archives" },
+              { value: "zip", label: "ZIP Archives" },
+              { value: "rar", label: "RAR Archives" },
+              { value: "env", label: "Environment files" },
+              { value: "log", label: "Log files" },
+            ],
+            "cache:": [
+              { value: "example.com", label: "example.com" },
+              { value: "github.com", label: "github.com" },
+            ],
+            "related:": [
+              { value: "github.com", label: "github.com" },
+              { value: "stackoverflow.com", label: "stackoverflow.com" },
+            ],
+            "info:": [
+              { value: "example.com", label: "example.com" },
+              { value: "wikipedia.org", label: "wikipedia.org" },
+            ],
+            "inanchor:": [
+              { value: '"click here"', label: '"click here"' },
+              { value: '"download now"', label: '"download now"' },
+            ],
+            "allinanchor:": [
+              { value: '"download free"', label: '"download free"' },
+              { value: '"register account"', label: '"register account"' },
+            ],
+            "inpostauthor:": [
+              { value: '"John Doe"', label: '"John Doe"' },
+              { value: '"wordpress admin"', label: '"wordpress admin"' },
+            ],
+            "source:": [
+              { value: "BBC", label: "BBC" },
+              { value: "CNN", label: "CNN" },
+            ],
+            "stocks:": [
+              { value: "AAPL", label: "Apple (AAPL)" },
+              { value: "GOOGL", label: "Google (GOOGL)" },
+            ],
+            "define:": [
+              { value: "cybersecurity", label: "cybersecurity" },
+              { value: "API", label: "API" },
+              { value: "vulnerability", label: "vulnerability" },
+            ],
+            "map:": [
+              { value: "New York", label: "New York" },
+              { value: "Tokyo", label: "Tokyo" },
+            ],
+            "weather:": [
+              { value: "London", label: "London" },
+              { value: "Paris", label: "Paris" },
+            ],
+            "movie:": [
+              { value: '"Inception"', label: '"Inception"' },
+              { value: "2023", label: "2023 movies" },
+            ],
+          };
+
+          // Special operators that need custom handling
+          this.specialOperators = {
+            "-": { type: "exclude", placeholder: "term to exclude" },
+            OR: { type: "logical", placeholder: "alternative term" },
+            '""': { type: "phrase", placeholder: "exact phrase" },
+            "*": { type: "wildcard", placeholder: "wildcard term" },
+            "..": { type: "range", placeholder: "number range" },
+            "AROUND()": { type: "proximity", placeholder: "proximity search" },
+          };
+
+          // Current operator being used
+          this.currentOperator = null;
+          this.operatorValues = {};
+
+          // DOM Elements
+          this.targetInput = document.getElementById("target");
+          this.categorySelect = document.getElementById("category");
+          this.dorksSelect = document.getElementById("dorks");
+          this.dorkPreview = document.getElementById("dorkPreview");
+          this.searchBtn = document.getElementById("searchBtn");
+          this.randomBtn = document.getElementById("randomBtn");
+          this.copyBtn = document.getElementById("copyBtn");
+          this.clearBtn = document.getElementById("clearBtn");
+          this.acceptDisclaimer = document.getElementById("acceptDisclaimer");
+          this.acceptBtn = document.getElementById("acceptBtn");
+          this.quickDorksContainer = document.getElementById("quickDorks");
+          this.totalDorksSpan = document.getElementById("totalDorks");
+          this.totalCategoriesSpan = document.getElementById("totalCategories");
+          this.operatorOptionsGroup = document.getElementById(
+            "operatorOptionsGroup",
+          );
+          this.operatorOptionsContainer =
+            document.getElementById("operatorOptions");
+
+          // Initialize
+          this.init();
+        }
+
+        async init() {
+          this.setupEventListeners();
+          await this.loadDorks();
+          this.populateCategories();
+          this.setupQuickDorks();
+          this.updateStats();
+          this.setupHackerText();
+          this.setupMatrixBackground();
+
+          // Check if user has already accepted disclaimer
+          const accepted = localStorage.getItem("dorkingDisclaimerAccepted");
+          if (accepted === "true") {
+            this.isEnabled = true;
+            this.acceptDisclaimer.checked = true;
+            this.acceptBtn.disabled = false;
+            document.querySelectorAll("input, select, button").forEach((el) => {
+              if (el.id !== "acceptBtn") el.disabled = false;
+            });
+          }
+        }
+
+        setupEventListeners() {
+          // Target input
+          this.targetInput.addEventListener("input", () =>
+            this.updatePreview(),
+          );
+
+          // Category select
+          this.categorySelect.addEventListener("change", (e) => {
+            this.populateDorks(e.target.value);
+            this.updatePreview();
+            // Hide operator options when category changes
+            this.operatorOptionsGroup.style.display = "none";
+            this.currentOperator = null;
+            this.operatorValues = {};
+          });
+
+          // Dorks select
+          this.dorksSelect.addEventListener("change", () => {
+            this.handleDorkSelection();
+            this.updatePreview();
+          });
+
+          // Buttons
+          this.searchBtn.addEventListener("click", () => this.searchGoogle());
+          this.randomBtn.addEventListener("click", () => this.randomDork());
+          this.copyBtn.addEventListener("click", () => this.copyDork());
+          this.clearBtn.addEventListener("click", () => this.clearAll());
+
+          // Disclaimer
+          this.acceptDisclaimer?.addEventListener("change", (e) => {
+            this.acceptBtn.disabled = !e.target.checked;
+          });
+
+          this.acceptBtn?.addEventListener("click", () => {
+            localStorage.setItem("dorkingDisclaimerAccepted", "true");
+            this.isEnabled = true;
+            alert("Tool enabled! Remember to use responsibly.");
+            document.querySelectorAll("input, select, button").forEach((el) => {
+              if (el.id !== "acceptBtn") el.disabled = false;
+            });
+          });
+
+          // Update preview on any change
+          this.targetInput.addEventListener("keyup", () =>
+            this.updatePreview(),
+          );
+
+          // Setup tooltip hover effects
+          this.setupTooltips();
+        }
+
+        setupTooltips() {
+          // Add tooltip functionality to elements with data-tooltip attribute
+          const tooltipElements = document.querySelectorAll("[data-tooltip]");
+          tooltipElements.forEach((el) => {
+            el.classList.add("has-tooltip");
+          });
+        }
+
+        async loadDorks() {
+          try {
+            const response = await fetch("data/dorks.json");
+            this.dorks = await response.json();
+
+            // Convert object to array of categories
+            this.categories = Object.keys(this.dorks);
+
+            // Calculate total dorks
+            this.totalDorks = this.categories.reduce((total, category) => {
+              return total + this.dorks[category].length;
+            }, 0);
+          } catch (error) {
+            console.error("Failed to load dorks:", error);
+            // Fallback to default dorks if file fails to load
+            this.loadDefaultDorks();
+          }
+        }
+
+        loadDefaultDorks() {
+          // Default dorks if JSON fails to load
+          this.dorks = {
+            "CORE GOOGLE SEARCH OPERATORS (Expanded)": [
+              {
+                dork: "site:example.com",
+                description: "Restrict to domain/subdomain",
+              },
+              {
+                dork: 'intitle:"login"',
+                description: "Page title contains word",
+              },
+            ],
+          };
+          this.categories = Object.keys(this.dorks);
+          this.totalDorks = 2;
+        }
+
+        populateCategories() {
+          this.categorySelect.innerHTML =
+            '<option value="">-- SELECT CATEGORY --</option>';
+
+          this.categories.forEach((category) => {
+            const option = document.createElement("option");
+            option.value = category;
+            option.textContent = category;
+            option.classList.add("enhanced-hover");
+            this.categorySelect.appendChild(option);
+          });
+        }
+
+        populateDorks(category) {
+          this.dorksSelect.innerHTML =
+            '<option value="">-- SELECT DORK --</option>';
+
+          if (category && this.dorks[category]) {
+            this.dorksSelect.disabled = false;
+
+            this.dorks[category].forEach((item, index) => {
+              const option = document.createElement("option");
+              option.value = index;
+              option.textContent = `${item.dork} - ${item.description}`;
+              option.title = item.description;
+              option.classList.add("enhanced-hover");
+
+              // Store additional metadata
+              option.dataset.dork = item.dork;
+              option.dataset.description = item.description;
+              if (item.operator) option.dataset.operator = item.operator;
+              if (item.type) option.dataset.type = item.type;
+              if (item.example) option.dataset.example = item.example;
+              if (item.notes) option.dataset.notes = item.notes;
+
+              this.dorksSelect.appendChild(option);
+            });
+          } else {
+            this.dorksSelect.disabled = true;
+          }
+        }
+
+        handleDorkSelection() {
+          const category = this.categorySelect.value;
+          const dorkIndex = this.dorksSelect.value;
+
+          if (!category || dorkIndex === "" || !this.dorks[category]) {
+            this.operatorOptionsGroup.style.display = "none";
+            this.currentOperator = null;
+            this.operatorValues = {};
+            return;
+          }
+
+          const selectedDork = this.dorks[category][dorkIndex].dork;
+
+          // Extract operators from the dork
+          const operators = this.extractOperators(selectedDork);
+
+          if (operators.length > 0) {
+            this.showOperatorOptions(operators, selectedDork);
+          } else {
+            this.operatorOptionsGroup.style.display = "none";
+            this.currentOperator = null;
+            this.operatorValues = {};
+          }
+        }
+
+        extractOperators(dork) {
+          const operators = [];
+
+          // Regular operators with colons
+          const colonOperators = [
+            "site:",
+            "intitle:",
+            "allintitle:",
+            "inurl:",
+            "allinurl:",
+            "intext:",
+            "allintext:",
+            "filetype:",
+            "ext:",
+            "cache:",
+            "link:",
+            "related:",
+            "info:",
+            "inanchor:",
+            "allinanchor:",
+            "inpostauthor:",
+            "source:",
+            "stocks:",
+            "define:",
+            "map:",
+            "weather:",
+            "movie:",
+          ];
+
+          colonOperators.forEach((op) => {
+            if (dork.includes(op)) {
+              operators.push(op);
+            }
+          });
+
+          // Special operators
+          const specialOps = ["-", "OR", '"', "*", "..", "AROUND("];
+          specialOps.forEach((op) => {
+            if (dork.includes(op)) {
+              if (op === '"') operators.push('""');
+              else if (op === "AROUND(") operators.push("AROUND()");
+              else operators.push(op);
+            }
+          });
+
+          return operators;
+        }
+
+        showOperatorOptions(operators, fullDork) {
+          this.operatorOptionsGroup.style.display = "block";
+          this.operatorOptionsContainer.innerHTML = "";
+
+          // Add operator explanation
+          const explanation = document.createElement("div");
+          explanation.className = "operator-explanation";
+          explanation.innerHTML = `
+                    <p><i class="fas fa-info-circle"></i> This dork contains operators. Customize their values below:</p>
+                `;
+          explanation.classList.add("enhanced-hover");
+          this.operatorOptionsContainer.appendChild(explanation);
+
+          operators.forEach((operator, index) => {
+            const operatorDiv = document.createElement("div");
+            operatorDiv.className = "operator-option enhanced-hover";
+
+            // Extract the part after operator in the original dork for context
+            let context = "";
+            const opIndex = fullDork.indexOf(operator);
+            if (opIndex !== -1) {
+              let afterOp = fullDork
+                .substring(opIndex + operator.length)
+                .trim();
+              const nextSpace = afterOp.indexOf(" ");
+              if (nextSpace !== -1) {
+                afterOp = afterOp.substring(0, nextSpace);
+              }
+              context = afterOp;
+            }
+
+            const label = document.createElement("label");
+            label.innerHTML = `<strong class="hover-text-reveal">${operator}</strong>`;
+            if (context) {
+              label.innerHTML += ` <span class="context">(current: ${context})</span>`;
+            }
+            label.htmlFor = `operator-${index}`;
+
+            const operatorType =
+              this.specialOperators[operator]?.type || "standard";
+
+            if (operatorType === "standard" && this.operatorOptions[operator]) {
+              // Standard operator with dropdown
+              const select = document.createElement("select");
+              select.id = `operator-${index}`;
+              select.className = "operator-select glow-on-hover";
+              select.dataset.operator = operator;
+
+              // Add default option
+              const defaultOption = document.createElement("option");
+              defaultOption.value = "";
+              defaultOption.textContent = `-- Select ${operator} value --`;
+              select.appendChild(defaultOption);
+
+              // Add options from database
+              this.operatorOptions[operator].forEach((opt) => {
+                const option = document.createElement("option");
+                option.value = opt.value;
+                option.textContent = opt.label;
+                option.classList.add("enhanced-hover");
+                select.appendChild(option);
+              });
+
+              // Add custom option
+              const customOption = document.createElement("option");
+              customOption.value = "custom";
+              customOption.textContent = "Custom value...";
+              customOption.classList.add("enhanced-hover");
+              select.appendChild(customOption);
+
+              // Add event listener
+              select.addEventListener("change", (e) =>
+                this.handleOperatorValueChange(e),
+              );
+
+              operatorDiv.appendChild(label);
+              operatorDiv.appendChild(select);
+            } else {
+              // Special operator or no predefined options
+              const input = document.createElement("input");
+              input.type = "text";
+              input.id = `operator-${index}`;
+              input.className = "operator-input glow-on-hover";
+              input.dataset.operator = operator;
+
+              // Set placeholder based on operator type
+              if (this.specialOperators[operator]) {
+                input.placeholder = this.specialOperators[operator].placeholder;
+              } else if (context) {
+                input.placeholder = `Current: ${context}`;
+              } else {
+                input.placeholder = `Enter value for ${operator}`;
+              }
+
+              // Add event listener
+              input.addEventListener("input", (e) =>
+                this.handleSpecialOperatorInput(e),
+              );
+
+              operatorDiv.appendChild(label);
+              operatorDiv.appendChild(input);
+            }
+
+            // Add help text for operator
+            const help = document.createElement("div");
+            help.className = "operator-help";
+
+            switch (operator) {
+              case "site:":
+                help.textContent =
+                  "Search within a specific domain or subdomain";
+                break;
+              case "intitle:":
+                help.textContent =
+                  "Search for pages with specific words in the title";
+                break;
+              case "inurl:":
+                help.textContent =
+                  "Search for pages with specific words in the URL";
+                break;
+              case "filetype:":
+                help.textContent = "Search for specific file types";
+                break;
+              case "-":
+                help.textContent = "Exclude pages containing this term";
+                break;
+              case "OR":
+                help.textContent = "Logical OR operator (must be uppercase)";
+                break;
+              case '"':
+                help.textContent = "Exact phrase match";
+                break;
+              case "*":
+                help.textContent = "Wildcard for one or more words";
+                break;
+              case "..":
+                help.textContent = "Numeric range (e.g., price 100..200)";
+                break;
+              case "AROUND()":
+                help.textContent =
+                  'Proximity search (e.g., "password" AROUND(5) "reset")';
+                break;
+            }
+
+            if (help.textContent) {
+              operatorDiv.appendChild(help);
+            }
+
+            this.operatorOptionsContainer.appendChild(operatorDiv);
+          });
+
+          this.currentOperator = operators[0];
+        }
+
+        handleOperatorValueChange(event) {
+          const select = event.target;
+          const operator = select.dataset.operator;
+          const value = select.value;
+
+          if (value === "custom") {
+            // Show input for custom value
+            this.showCustomInput(select, operator);
+          } else if (value) {
+            this.operatorValues[operator] = value;
+            this.updatePreview();
+          } else {
+            delete this.operatorValues[operator];
+            this.updatePreview();
+          }
+        }
+
+        handleSpecialOperatorInput(event) {
+          const input = event.target;
+          const operator = input.dataset.operator;
+          const value = input.value.trim();
+
+          if (value) {
+            this.operatorValues[operator] = value;
+          } else {
+            delete this.operatorValues[operator];
+          }
+          this.updatePreview();
+        }
+
+        showCustomInput(select, operator) {
+          // Create input next to select
+          const parent = select.parentElement;
+          const existingInput = parent.querySelector(".custom-operator-input");
+
+          if (existingInput) {
+            existingInput.style.display = "inline-block";
+            existingInput.focus();
+            return;
+          }
+
+          const input = document.createElement("input");
+          input.type = "text";
+          input.className = "custom-operator-input";
+          input.placeholder = `Enter ${operator} value`;
+
+          input.addEventListener("keyup", (e) => {
+            if (e.key === "Enter" || e.keyCode === 13) {
+              this.operatorValues[operator] = input.value;
+              select.value = input.value;
+              this.updatePreview();
+              input.style.display = "none";
+            }
+          });
+
+          input.addEventListener("blur", () => {
+            if (input.value) {
+              this.operatorValues[operator] = input.value;
+              select.value = input.value;
+              this.updatePreview();
+            }
+            input.style.display = "none";
+          });
+
+          parent.appendChild(input);
+          input.style.display = "inline-block";
+          input.focus();
+        }
+
+        updatePreview() {
+          const target = this.targetInput.value.trim();
+          const category = this.categorySelect.value;
+          const dorkIndex = this.dorksSelect.value;
+
+          let preview = "";
+
+          if (target) {
+            preview = `site:${target}`;
+
+            if (category && dorkIndex !== "" && this.dorks[category]) {
+              const selectedDork = this.dorks[category][dorkIndex].dork;
+              let processedDork = selectedDork;
+
+              // Replace operator placeholders with selected values
+              for (const [operator, value] of Object.entries(
+                this.operatorValues,
+              )) {
+                if (operator === '"') {
+                  // Handle quotes specially
+                  const quotedValue = `"${value}"`;
+                  processedDork = processedDork.replace(
+                    /\"([^\"]*)\"/g,
+                    (match, p1) => {
+                      return quotedValue;
+                    },
+                  );
+                } else if (operator === "AROUND()") {
+                  // Handle AROUND() specially
+                  processedDork = processedDork.replace(
+                    /AROUND\(\d+\)/g,
+                    `AROUND(${value})`,
+                  );
+                } else if (operator === "..") {
+                  // Handle range operator
+                  processedDork = processedDork.replace(/\d+\.\.\d+/g, value);
+                } else {
+                  // Standard operator replacement
+                  const regex = new RegExp(
+                    `(${operator.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})([^\\s]*)`,
+                    "g",
+                  );
+                  processedDork = processedDork.replace(
+                    regex,
+                    `${operator}${value}`,
+                  );
+                }
+              }
+
+              preview += ` ${processedDork}`;
+            }
+          } else {
+            preview = "site:example.com inurl:admin";
+          }
+
+          const codeElement = document.createElement("code");
+          codeElement.textContent = preview;
+          codeElement.classList.add("hover-text-reveal");
+
+          this.dorkPreview.innerHTML = "";
+          this.dorkPreview.appendChild(codeElement);
+        }
+
+        searchGoogle() {
+          if (!this.isEnabled) {
+            alert("Please accept the disclaimer first!");
+            showTab("disclaimer");
+            return;
+          }
+
+          const target = this.targetInput.value.trim();
+          if (!target) {
+            alert("Please enter a target domain");
+            this.targetInput.focus();
+            return;
+          }
+
+          const category = this.categorySelect.value;
+          const dorkIndex = this.dorksSelect.value;
+
+          let query = `site:${target}`;
+
+          if (category && dorkIndex !== "" && this.dorks[category]) {
+            const selectedDork = this.dorks[category][dorkIndex].dork;
+            let processedDork = selectedDork;
+
+            // Replace operator placeholders with selected values
+            for (const [operator, value] of Object.entries(
+              this.operatorValues,
+            )) {
+              if (operator === '"') {
+                const quotedValue = `"${value}"`;
+                processedDork = processedDork.replace(
+                  /\"([^\"]*)\"/g,
+                  (match, p1) => {
+                    return quotedValue;
+                  },
+                );
+              } else if (operator === "AROUND()") {
+                processedDork = processedDork.replace(
+                  /AROUND\(\d+\)/g,
+                  `AROUND(${value})`,
+                );
+              } else if (operator === "..") {
+                processedDork = processedDork.replace(/\d+\.\.\d+/g, value);
+              } else {
+                const regex = new RegExp(
+                  `(${operator.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})([^\\s]*)`,
+                  "g",
+                );
+                processedDork = processedDork.replace(
+                  regex,
+                  `${operator}${value}`,
+                );
+              }
+            }
+
+            query += ` ${processedDork}`;
+          }
+
+          // Encode for URL
+          const encodedQuery = encodeURIComponent(query);
+          const googleUrl = `https://www.google.com/search?q=${encodedQuery}`;
+
+          // Open in new tab
+          window.open(googleUrl, "_blank");
+
+          // Log usage (client-side only)
+          this.logSearch(target, query);
+
+          // Show notification
+          this.showNotification("Search opened in new tab");
+        }
+
+        randomDork() {
+          if (!this.isEnabled) {
+            alert("Please accept the disclaimer first!");
+            showTab("disclaimer");
+            return;
+          }
+
+          // Select random category
+          const randomCategory =
+            this.categories[Math.floor(Math.random() * this.categories.length)];
+          this.categorySelect.value = randomCategory;
+
+          // Populate dorks for that category
+          this.populateDorks(randomCategory);
+
+          // Select random dork
+          if (this.dorks[randomCategory]) {
+            const randomIndex = Math.floor(
+              Math.random() * this.dorks[randomCategory].length,
+            );
+            this.dorksSelect.value = randomIndex;
+
+            // Handle operator options
+            this.handleDorkSelection();
+
+            // Update preview
+            this.updatePreview();
+
+            // Show notification
+            const dork = this.dorks[randomCategory][randomIndex];
+            this.showNotification(`Random dork selected: ${dork.description}`);
+          }
+        }
+
+        copyDork() {
+          const dorkCode = this.dorkPreview.querySelector("code").textContent;
+
+          navigator.clipboard
+            .writeText(dorkCode)
+            .then(() => {
+              this.showNotification("Dork copied to clipboard!");
+
+              // Visual feedback
+              this.copyBtn.innerHTML = '<i class="fas fa-check"></i> COPIED!';
+              setTimeout(() => {
+                this.copyBtn.innerHTML =
+                  '<i class="fas fa-copy"></i> COPY DORK';
+              }, 2000);
+            })
+            .catch((err) => {
+              console.error("Failed to copy:", err);
+              alert("Failed to copy to clipboard. Please copy manually.");
+            });
+        }
+
+        clearAll() {
+          this.targetInput.value = "";
+          this.categorySelect.selectedIndex = 0;
+          this.dorksSelect.innerHTML =
+            '<option value="">-- SELECT DORK CATEGORY FIRST --</option>';
+          this.dorksSelect.disabled = true;
+          this.operatorOptionsGroup.style.display = "none";
+          this.operatorValues = {};
+          this.currentOperator = null;
+          this.updatePreview();
+          this.targetInput.focus();
+
+          this.showNotification("All fields cleared");
+        }
+
+        setupQuickDorks() {
+          // Select 6 random dorks from different categories
+          const quickDorks = [];
+          const usedCategories = new Set();
+
+          while (
+            quickDorks.length < 6 &&
+            usedCategories.size < this.categories.length
+          ) {
+            const randomCategory =
+              this.categories[
+                Math.floor(Math.random() * this.categories.length)
+              ];
+
+            if (
+              !usedCategories.has(randomCategory) &&
+              this.dorks[randomCategory]
+            ) {
+              usedCategories.add(randomCategory);
+              const randomDork =
+                this.dorks[randomCategory][
+                  Math.floor(Math.random() * this.dorks[randomCategory].length)
+                ];
+              quickDorks.push({
+                category: randomCategory,
+                ...randomDork,
+              });
+            }
+          }
+
+          // Populate quick dorks grid
+          this.quickDorksContainer.innerHTML = "";
+
+          quickDorks.forEach((dork) => {
+            const dorkElement = document.createElement("div");
+            dorkElement.className = "quick-dork enhanced-hover";
+            dorkElement.innerHTML = `
+                        <h4 class="hover-text-reveal">${dork.category}</h4>
+                        <code class="hover-text-reveal">${this.escapeHtml(dork.dork)}</code>
+                        <div class="description">${dork.description}</div>
+                    `;
+
+            dorkElement.addEventListener("click", () => {
+              this.targetInput.value = "example.com";
+              this.categorySelect.value = dork.category;
+              this.populateDorks(dork.category);
+
+              // Find and select this specific dork
+              const dorkIndex = this.dorks[dork.category].findIndex(
+                (item) =>
+                  item.dork === dork.dork &&
+                  item.description === dork.description,
+              );
+
+              if (dorkIndex !== -1) {
+                this.dorksSelect.value = dorkIndex;
+                this.handleDorkSelection();
+              }
+
+              this.updatePreview();
+              this.showNotification(`Quick dork applied: ${dork.description}`);
+            });
+
+            this.quickDorksContainer.appendChild(dorkElement);
+          });
+        }
+
+        updateStats() {
+          this.totalDorksSpan.textContent = this.totalDorks || "1000+";
+          this.totalCategoriesSpan.textContent = this.categories.length;
+
+          // Update last updated year
+          const lastUpdated = document.getElementById("lastUpdated");
+          if (lastUpdated) {
+            lastUpdated.textContent = new Date().getFullYear();
+          }
+
+          // Update current year in footer
+          const currentYear = document.getElementById("currentYear");
+          if (currentYear) {
+            currentYear.textContent = new Date().getFullYear();
+          }
+        }
+
+        setupHackerText() {
+          const hackerText = document.getElementById("hackerText");
+          if (!hackerText) return;
+
+          const messages = [
+            "ACCESSING GOOGLE DATABASE...",
+            "SCANNING FOR VULNERABILITIES...",
+            "LOADING DORK COLLECTION...",
+            "SECURITY RESEARCH ACTIVE...",
+            "USE RESPONSIBLY...",
+            "EDUCATIONAL PURPOSES ONLY...",
+            "AUTHORIZED TESTING ONLY...",
+            "RESPECT PRIVACY LAWS...",
+          ];
+
+          let index = 0;
+
+          const updateHackerText = () => {
+            hackerText.textContent = messages[index];
+            hackerText.style.animation = "none";
+            void hackerText.offsetWidth; // Trigger reflow
+            hackerText.style.animation = "glitch 3s infinite";
+
+            index = (index + 1) % messages.length;
+          };
+
+          updateHackerText();
+          setInterval(updateHackerText, 5000);
+        }
+
+        setupMatrixBackground() {
+          const canvas = document.getElementById("matrix");
+          if (!canvas) return;
+
+          const ctx = canvas.getContext("2d");
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+
+          const chars =
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$+-*/=%\"'#&_(),.;:?!\\|{}<>[]^~";
+          const charArray = chars.split("");
+          const rainDrops = [];
+          const fontSize = 14;
+          const columns = canvas.width / fontSize;
+
+          for (let x = 0; x < columns; x++) {
+            rainDrops[x] = Math.random() * canvas.height;
+          }
+
+          const drawMatrix = () => {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.04)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#0F0";
+            ctx.font = fontSize + "px monospace";
+
+            for (let i = 0; i < rainDrops.length; i++) {
+              const text =
+                charArray[Math.floor(Math.random() * charArray.length)];
+              ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+              if (
+                rainDrops[i] * fontSize > canvas.height &&
+                Math.random() > 0.975
+              ) {
+                rainDrops[i] = 0;
+              }
+              rainDrops[i]++;
+            }
+          };
+
+          setInterval(drawMatrix, 35);
+
+          window.addEventListener("resize", () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+          });
+        }
+
+        showNotification(message) {
+          // Create notification element
+          const notification = document.createElement("div");
+          notification.className = "notification";
+          notification.innerHTML = `
+                    <i class="fas fa-info-circle"></i>
+                    <span>${message}</span>
+                `;
+
+          // Style the notification
+          notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: rgba(0, 30, 0, 0.9);
+                    color: #0F0;
+                    padding: 15px 20px;
+                    border: 1px solid #0F0;
+                    border-radius: 3px;
+                    z-index: 1000;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    animation: slideIn 0.3s ease-out;
+                `;
+
+          document.body.appendChild(notification);
+
+          // Remove after 3 seconds
+          setTimeout(() => {
+            notification.style.animation = "slideOut 0.3s ease-out";
+            setTimeout(() => {
+              document.body.removeChild(notification);
+            }, 300);
+          }, 3000);
+        }
+
+        logSearch(target, query) {
+          // Client-side logging only
+          const logs = JSON.parse(localStorage.getItem("dorkingLogs") || "[]");
+          logs.unshift({
+            timestamp: new Date().toISOString(),
+            target: target,
+            query: query,
+          });
+
+          // Keep only last 100 logs
+          if (logs.length > 100) {
+            logs.pop();
+          }
+
+          localStorage.setItem("dorkingLogs", JSON.stringify(logs));
+        }
+
+        escapeHtml(text) {
+          const div = document.createElement("div");
+          div.textContent = text;
+          return div.innerHTML;
+        }
+      }
+
+      // Tab navigation function
+      function showTab(tabName) {
+        // Hide all tabs
+        document.querySelectorAll(".tab-content").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+
+        // Deactivate all tab buttons
+        document.querySelectorAll(".terminal-tab").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+
+        // Show selected tab
+        document.getElementById(`${tabName}-tab`).classList.add("active");
+
+        // Activate selected tab button
+        document.querySelectorAll(".terminal-tab").forEach((tab) => {
+          if (tab.textContent.includes(tabName.toUpperCase())) {
+            tab.classList.add("active");
+          }
+        });
+      }
+
+      // Initialize when DOM is loaded
+      document.addEventListener("DOMContentLoaded", () => {
+        window.dorkingTool = new GoogleDorkingTool();
+      });
+    </script>
+  </body>
+</html>

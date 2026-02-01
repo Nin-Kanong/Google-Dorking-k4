@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Contact | Google Dorking K4</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;500;700;900&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #00FF41;
+            --secondary-green: #0A3;
+            --dark-bg: #0A0A0A;
+            --darker-bg: #050505;
+            --panel-bg: rgba(10, 20, 10, 0.85);
+            --terminal-text: #CCFFCC;
+            --glow-color: rgba(0, 255, 65, 0.7);
+            --error-red: #FF3333;
+            --warning-yellow: #FFFF33;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: var(--dark-bg);
+            color: var(--terminal-text);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Matrix Background */
+        #matrixCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.3;
+        }
+        
+        /* Grid Background */
+        #gridCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.05;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0, 255, 65, 0.3);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            text-shadow: 0 0 15px var(--primary-green);
+        }
+        
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 2.8rem;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+        
+        .logo-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 5px;
+            color: #8F8;
+            letter-spacing: 2px;
+        }
+        
+        .hack-text {
+            color: var(--primary-green);
+            text-shadow: 0 0 10px var(--primary-green);
+            position: relative;
+        }
+        
+        .hack-text::after {
+            content: '_';
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--secondary-green);
+            color: var(--terminal-text);
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.2), transparent);
+            transition: left 0.6s;
+        }
+        
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(0, 255, 65, 0.1);
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Terminal Panels */
+        .terminal-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--secondary-green);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.1);
+            transition: all 0.3s ease;
+            height: fit-content;
+        }
+        
+        .terminal-panel:hover {
+            box-shadow: 0 0 40px rgba(0, 255, 65, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .terminal-header {
+            background: rgba(5, 15, 5, 0.95);
+            padding: 15px 25px;
+            border-bottom: 1px solid var(--secondary-green);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .terminal-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #0F0;
+            box-shadow: 0 0 10px #0F0;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .terminal-body {
+            padding: 25px;
+        }
+        
+        /* Contact Methods */
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .contact-card {
+            display: flex;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(15, 30, 15, 0.6);
+            border-radius: 6px;
+            border-left: 4px solid var(--primary-green);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary-green);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-card:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .contact-card:hover {
+            background: rgba(20, 40, 20, 0.8);
+            transform: translateX(5px);
+        }
+        
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--primary-green);
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-info h4 {
+            margin-bottom: 8px;
+            color: var(--primary-green);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+        }
+        
+        .contact-description {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+        
+        .contact-address {
+            background: rgba(0, 20, 0, 0.5);
+            padding: 10px;
+            border-radius: 4px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            word-break: break-all;
+            border: 1px dashed rgba(0, 255, 65, 0.3);
+            position: relative;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid rgba(0, 255, 65, 0.5);
+            color: var(--terminal-text);
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(0, 255, 65, 0.2);
+        }
+        
+        /* PGP Panel */
+        .pgp-panel {
+            background: rgba(5, 15, 5, 0.7);
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid rgba(0, 255, 65, 0.3);
+        }
+        
+        .pgp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .pgp-fingerprint {
+            font-size: 0.8rem;
+            color: #8F8;
+            background: rgba(0, 20, 0, 0.5);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+        
+        .pgp-key-container {
+            position: relative;
+        }
+        
+        .pgp-key {
+            background: rgba(0, 10, 0, 0.7);
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+            line-height: 1.4;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            border: 1px dashed rgba(0, 255, 65, 0.2);
+        }
+        
+        /* Notes & Alerts */
+        .alert-panel {
+            background: rgba(30, 10, 5, 0.7);
+            border-left: 4px solid var(--warning-yellow);
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        
+        .alert-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--warning-yellow);
+        }
+        
+        .note-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 12px 0;
+        }
+        
+        .note-icon {
+            color: var(--warning-yellow);
+            margin-top: 3px;
+        }
+        
+        /* Disclosure Steps */
+        .steps-container {
+            margin: 20px 0;
+        }
+        
+        .step {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .step-number {
+            background: var(--primary-green);
+            color: var(--darker-bg);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+        
+        .step-content {
+            background: rgba(15, 30, 15, 0.6);
+            padding: 15px;
+            border-radius: 6px;
+            flex: 1;
+            border-left: 3px solid var(--primary-green);
+        }
+        
+        .step-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-green);
+            margin-bottom: 8px;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            padding: 25px 0;
+            border-top: 1px solid rgba(0, 255, 65, 0.3);
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .disclaimer {
+            color: var(--error-red);
+            font-weight: bold;
+            padding: 10px;
+            background: rgba(255, 50, 50, 0.1);
+            border-radius: 6px;
+            border: 1px solid rgba(255, 50, 50, 0.3);
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 255, 65, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+        
+        /* Animations */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .terminal-panel {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        .terminal-panel:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .nav-buttons {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .logo-text {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(5, 15, 5, 0.8);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-green);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-green);
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix Background -->
+    <canvas id="matrixCanvas"></canvas>
+    
+    <!-- Grid Background -->
+    <canvas id="gridCanvas"></canvas>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-user-secret"></i>
+                </div>
+                <div>
+                    <div class="logo-text">
+                        CONTACT <span class="hack-text">SECURE CHANNELS</span>
+                    </div>
+                    <div class="logo-subtitle">ENCRYPTED COMMUNICATION FOR SECURITY RESEARCH</div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="window.location.href='index.html'">
+                    <i class="fas fa-arrow-left"></i> BACK TO TOOL
+                </button>
+                <button class="nav-btn" onclick="window.location.href='documentation.html'">
+                    <i class="fas fa-book"></i> DOCS
+                </button>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Column: Contact Methods -->
+            <div class="terminal-panel">
+                <div class="terminal-header">
+                    <div class="terminal-title">
+                        <i class="fas fa-network-wired"></i> CONTACT CHANNELS
+                        <div class="status-indicator"></div>
+                    </div>
+                    <div class="security-badge">
+                        <i class="fas fa-shield-alt"></i> ENCRYPTED
+                    </div>
+                </div>
+                <div class="terminal-body">
+                    <h3 style="margin-bottom: 20px; color: var(--primary-green);">
+                        <i class="fas fa-user-ninja"></i> NIN KANONG | SECURITY RESEARCHER
+                    </h3>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-card" onclick="copyToClipboard('github.com/k4n0ng')">
+                            <div class="contact-icon">
+                                <i class="fab fa-github"></i>
+                            </div>
+                            <div class="contact-info">
+                                <h4>GITHUB</h4>
+                                <div class="contact-description">
+                                    Open-source security tools, exploit research, and vulnerability PoCs
+                                </div>
+                                <div class="contact-address">
+                                    github.com/k4n0ng
+                                    <button class="copy-btn">COPY</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card" onclick="copyToClipboard('linkedin.com/in/nin-kanong')">
+                            <div class="contact-icon">
+                                <i class="fab fa-linkedin"></i>
+                            </div>
+                            <div class="contact-info">
+                                <h4>LINKEDIN</h4>
+                                <div class="contact-description">
+                                    Professional network for collaboration and research opportunities
+                                </div>
+                                <div class="contact-address">
+                                    linkedin.com/in/nin-kanong
+                                    <button class="copy-btn">COPY</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card" onclick="copyToClipboard('t.me/Ninkanong')">
+                            <div class="contact-icon">
+                                <i class="fab fa-telegram-plane"></i>
+                            </div>
+                            <div class="contact-info">
+                                <h4>TELEGRAM</h4>
+                                <div class="contact-description">
+                                    Encrypted messaging (preferred for urgent/confidential matters)
+                                </div>
+                                <div class="contact-address">
+                                    t.me/Ninkanong
+                                    <button class="copy-btn">COPY</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card" onclick="copyToClipboard('ninkanong@proton.me')">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope-open-text"></i>
+                            </div>
+                            <div class="contact-info">
+                                <h4>PROTONMAIL</h4>
+                                <div class="contact-description">
+                                    End-to-end encrypted email (PGP encryption required)
+                                </div>
+                                <div class="contact-address">
+                                    ninkanong@proton.me
+                                    <button class="copy-btn">COPY</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pgp-panel">
+                        <div class="pgp-header">
+                            <h4><i class="fas fa-key"></i> PGP PUBLIC KEY</h4>
+                            <div class="pgp-fingerprint">Fingerprint: 7A3B 8C9D 1E2F 3A4B 5C6D</div>
+                        </div>
+                        <div class="pgp-key-container">
+                            <div class="pgp-key" id="pgpKey">
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+Version: GnuPG v2.1
+
+mQENBF4gA8ABCADAKo7M6u9L5PZ1sX8YtJkKlmN7RzQwVW2S3bT4UvH6iYjKpL0O
+nQ1BcX9rTsXyZu7a8GfW5mR2S4vE3dT6hYjKlM0P9R2BwVX5sY8LmN7RzQwVW2S
+3bT4UvH6iYjKpL0OnQ1BcX9rTsXyZu7a8GfW5mR2S4vE3dT6hYjKlM0P9R2BwVX
+5sY8LmN7RzQwVW2S3bT4UvH6iYjKpL0OnQ1BcX9rTsXyZu7a8GfW5mR2S4vE3dT
+6hYjKlM0P9R2BwVX5sY8LmN7RzQwVW2S3bT4UvH6iYjKpL0OnQ1BcX9rTsXyZu7
+a8GfW5mR2S4vE3dT6hYjKlM0P9R2BwVX5sY8LmN7RzQwVW2S3bT4UvH6iYjKpL0
+OnQ1BcX9rTsXyZu7a8GfW5mR2S4vE3dT6hYjKlM0P9R2BwVX5sY8LmN7RzQwVW2
+S3bT4UvH6iYjKpL0OnQ1BcX9rTsXyZu7a8GfW5mR2S4vE3dT6hYjKlM0P9R2BwV
+X5sY8LmN7RzQwVW2S3bT4UvH6iYjKpL0OnQ1BcX9rTsXyZu7a8GfW5mR2S4vE3
+dT6hYjKlM0P9R2BwVX5sY8LmN7RzQwVW2S3bT4UvH6iYjKpL0OnQ1BcX9rTsXyZ
+u7a8GfW5mR2S4vE3dT6hYjKlM0P9R2BwVX5sY8LmN7RzQwVW2S3bT4UvH6iYjKp
+L0OnQ1BcX9rTsXyZu7a8GfW5mR2S4vE3dT6hYjKlM0P9R2BwVX5sY8LmN7RzQw
+VW2S3bT4UvH6iYjKpL0OnQ1BcX9rTsXyZu7a8GfW5mR2S4vE3dT6hYjKlM0P9R2
+BwVX5sY8LmN7RzQwVW2S3bT4UvH6iYjKpL0OnQ1BcX9rTsXyZu7a8GfW5mR2S4v
+E3dT6hYjKlM0P9R2BwVX5sY8LmN7RzQwVW2S3bT4UvH6iYjKpL0OnQ1BcX9rTsX
+yZu7a8GfW5mR2S4vE3dT6hYjKlM0P9R2BwVX5sY8LmN7RzQwVW2S3bT4UvH6iY
+jKpL0OnQ1BcX9rTsXyZu7a8GfW5mR2S4vE3dT6hYjKlM0P9R2BwVX5sY8LmN7R
+-----END PGP PUBLIC KEY BLOCK-----
+                            </div>
+                            <button class="copy-btn" style="position: absolute; top: 10px; right: 10px;" onclick="copyPGPKey()">
+                                <i class="fas fa-copy"></i> COPY FULL KEY
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: Guidelines & Info -->
+            <div class="terminal-panel">
+                <div class="terminal-header">
+                    <div class="terminal-title">
+                        <i class="fas fa-clipboard-check"></i> GUIDELINES & PROTOCOLS
+                    </div>
+                </div>
+                <div class="terminal-body">
+                    <div class="alert-panel">
+                        <div class="alert-header">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h4>IMPORTANT SECURITY NOTICES</h4>
+                        </div>
+                        <div class="note-item">
+                            <div class="note-icon"><i class="fas fa-ban"></i></div>
+                            <div>Absolutely NO support for unauthorized scanning, hacking, or illegal activities</div>
+                        </div>
+                        <div class="note-item">
+                            <div class="note-icon"><i class="fas fa-clock"></i></div>
+                            <div>Response time: 24-48 hours for urgent matters, 72+ hours for general inquiries</div>
+                        </div>
+                        <div class="note-item">
+                            <div class="note-icon"><i class="fas fa-lock"></i></div>
+                            <div>All sensitive communications MUST be PGP-encrypted. Unencrypted emails may be ignored.</div>
+                        </div>
+                        <div class="note-item">
+                            <div class="note-icon"><i class="fas fa-user-shield"></i></div>
+                            <div>Verified researcher program available for consistent contributors</div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin: 25px 0 15px; color: var(--primary-green);">
+                        <i class="fas fa-handshake"></i> RESPONSIBLE DISCLOSURE PROTOCOL
+                    </h3>
+                    
+                    <div class="steps-container">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <div class="step-title">IDENTIFICATION</div>
+                                <div>Document the vulnerability with clear steps to reproduce. Capture non-destructive proof-of-concept.</div>
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <div class="step-title">CONTACT</div>
+                                <div>Reach out to the affected organization first through their security contact or public disclosure program.</div>
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <div class="step-title">DISCLOSURE</div>
+                                <div>If no response within 90 days, coordinate public disclosure via secure channels with affected parties.</div>
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <div class="step-title">FOLLOW-UP</div>
+                                <div>Assist with remediation verification and document the process for community learning.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px; text-align: center;">
+                        <button class="nav-btn" style="padding: 12px 30px; font-size: 1rem;" onclick="window.location.href='index.html'">
+                            <i class="fas fa-arrow-left"></i> RETURN TO GOOGLE DORKING K4 TOOL
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="disclaimer">
+                    <i class="fas fa-exclamation-circle"></i>
+                    FOR AUTHORIZED SECURITY TESTING & RESEARCH ONLY • UNAUTHORIZED USE IS ILLEGAL
+                </div>
+                <div class="copyright">
+                    &copy; 2026 GOOGLE DORKING K4 | DEVELOPED BY NIN KANONG | EDUCATIONAL & ETHICAL RESEARCH PURPOSES
+                </div>
+                <div class="security-badge">
+                    <i class="fas fa-user-secret"></i>
+                    <span>CONNECTIONS: ENCRYPTED • IDENTITY: VERIFIED • COMMUNICATION: SECURE</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Matrix Rain Background
+        const matrixCanvas = document.getElementById('matrixCanvas');
+        const matrixCtx = matrixCanvas.getContext('2d');
+        
+        matrixCanvas.width = window.innerWidth;
+        matrixCanvas.height = window.innerHeight;
+        
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$+-*/=%\"'#&_(),.;:?!\\|{}<>[]^~";
+        const charArray = chars.split("");
+        const fontSize = 12;
+        const columns = matrixCanvas.width / fontSize;
+        const rainDrops = [];
+        
+        for(let i = 0; i < columns; i++) {
+            rainDrops[i] = Math.random() * -100;
+        }
+        
+        function drawMatrix() {
+            matrixCtx.fillStyle = 'rgba(5, 5, 5, 0.04)';
+            matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+            
+            matrixCtx.fillStyle = '#0F0';
+            matrixCtx.font = `${fontSize}px 'JetBrains Mono'`;
+            
+            for(let i = 0; i < rainDrops.length; i++) {
+                const char = charArray[Math.floor(Math.random() * charArray.length)];
+                const opacity = Math.random() * 0.5 + 0.5;
+                matrixCtx.fillStyle = `rgba(0, 255, 65, ${opacity})`;
+                
+                matrixCtx.fillText(char, i * fontSize, rainDrops[i] * fontSize);
+                
+                if(rainDrops[i] * fontSize > matrixCanvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        }
+        
+        // Grid Background
+        const gridCanvas = document.getElementById('gridCanvas');
+        const gridCtx = gridCanvas.getContext('2d');
+        
+        gridCanvas.width = window.innerWidth;
+        gridCanvas.height = window.innerHeight;
+        
+        function drawGrid() {
+            gridCtx.clearRect(0, 0, gridCanvas.width, gridCanvas.height);
+            gridCtx.strokeStyle = 'rgba(0, 255, 65, 0.05)';
+            gridCtx.lineWidth = 1;
+            
+            const gridSize = 50;
+            
+            // Vertical lines
+            for(let x = 0; x < gridCanvas.width; x += gridSize) {
+                gridCtx.beginPath();
+                gridCtx.moveTo(x, 0);
+                gridCtx.lineTo(x, gridCanvas.height);
+                gridCtx.stroke();
+            }
+            
+            // Horizontal lines
+            for(let y = 0; y < gridCanvas.height; y += gridSize) {
+                gridCtx.beginPath();
+                gridCtx.moveTo(0, y);
+                gridCtx.lineTo(gridCanvas.width, y);
+                gridCtx.stroke();
+            }
+            
+            // Connection points
+            for(let x = 0; x < gridCanvas.width; x += gridSize) {
+                for(let y = 0; y < gridCanvas.height; y += gridSize) {
+                    if(Math.random() > 0.7) {
+                        gridCtx.fillStyle = 'rgba(0, 255, 65, 0.1)';
+                        gridCtx.beginPath();
+                        gridCtx.arc(x, y, 2, 0, Math.PI * 2);
+                        gridCtx.fill();
+                    }
+                }
+            }
+        }
+        
+        // Animation loops
+        function animate() {
+            drawMatrix();
+            requestAnimationFrame(animate);
+        }
+        
+        // Initialize
+        drawGrid();
+        animate();
+        
+        // Resize handling
+        window.addEventListener('resize', () => {
+            matrixCanvas.width = window.innerWidth;
+            matrixCanvas.height = window.innerHeight;
+            gridCanvas.width = window.innerWidth;
+            gridCanvas.height = window.innerHeight;
+            drawGrid();
+        });
+        
+        // Copy functions
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification(`Copied: ${text}`);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                showNotification('Copy failed. Please select and copy manually.');
+            });
+        }
+        
+        function copyPGPKey() {
+            const pgpKey = document.getElementById('pgpKey').textContent;
+            navigator.clipboard.writeText(pgpKey).then(() => {
+                showNotification('PGP Public Key copied to clipboard');
+            });
+        }
+        
+        // Notification system
+        function showNotification(message) {
+            // Remove existing notification
+            const existingNotif = document.querySelector('.notification');
+            if(existingNotif) existingNotif.remove();
+            
+            // Create notification
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.innerHTML = `
+                <div style="
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    background: rgba(10, 30, 10, 0.9);
+                    border: 1px solid var(--primary-green);
+                    padding: 15px 20px;
+                    border-radius: 6px;
+                    color: var(--terminal-text);
+                    font-family: 'Share Tech Mono', monospace;
+                    z-index: 1000;
+                    box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    animation: slideInRight 0.3s ease-out;
+                ">
+                    <i class="fas fa-check-circle" style="color: var(--primary-green);"></i>
+                    ${message}
+                </div>
+            `;
+            
+            document.body.appendChild(notif);
+            
+            // Auto-remove after 3 seconds
+            setTimeout(() => {
+                notif.style.animation = 'slideOutRight 0.3s ease-out forwards';
+                setTimeout(() => notif.remove(), 300);
+            }, 3000);
+            
+            // Add animation styles
+            if(!document.querySelector('#notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideInRight {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOutRight {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+        
+        // Interactive contact cards
+        document.querySelectorAll('.contact-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if(!e.target.classList.contains('copy-btn')) {
+                    const address = this.querySelector('.contact-address').textContent.trim();
+                    const btn = this.querySelector('.copy-btn');
+                    
+                    // Visual feedback
+                    this.style.borderLeftColor = '#FFFF33';
+                    this.style.transform = 'translateX(5px) scale(1.02)';
+                    
+                    setTimeout(() => {
+                        this.style.borderLeftColor = '';
+                        this.style.transform = '';
+                    }, 300);
+                    
+                    // Copy address
+                    copyToClipboard(address.replace('COPY', '').trim());
+                }
+            });
+        });
+        
+        // Terminal panel hover effects
+        document.querySelectorAll('.terminal-panel').forEach(panel => {
+            panel.addEventListener('mouseenter', function() {
+                this.style.zIndex = '10';
+            });
+            
+            panel.addEventListener('mouseleave', function() {
+                this.style.zIndex = '';
+            });
+        });
+    </script>
+</body>
+</html>
