@@ -3,7 +3,7 @@
 A powerful, client-side Google Dorking tool that helps security researchers and penetration testers find vulnerable targets using advanced Google search operators.
 
 ## Features
-- 500+ categorized Google dorks
+- 1000+ categorized Google dorks
 - Hacker-themed interface
 - Real-time dork building
 - One-click Google search
@@ -38,4 +38,5 @@ A powerful, client-side Google Dorking tool that helps security researchers and 
 Simply open `index.html` in any modern browser.
 
 ## License
+
 MIT License - Use responsibly.
